@@ -721,6 +721,8 @@ pub fn create_virtual_copy(
 ) -> Result<String, String> {
     let (source_path, source_sidecar_path) = parse_virtual_path(&source_virtual_path);
 
+    crate::library::sources::ensure_sidecar_dir(&source_path).map_err(|e| e.to_string())?;
+
     let new_copy_id = Uuid::new_v4().to_string()[..6].to_string();
     let new_virtual_path = format!("{}?vc={}", source_path.to_string_lossy(), new_copy_id);
     let (_, new_sidecar_path) = parse_virtual_path(&new_virtual_path);

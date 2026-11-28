@@ -176,6 +176,15 @@ pub struct ImageFile {
 }
 
 impl ImageFile {
+    /// Set (or replace) the exif map. The Apple Photos listing uses this to
+    /// carry a Date-taken value without downloading the original; the normal
+    /// path leaves it `None` and lets the exif worker read the file.
+    #[cfg(target_os = "macos")]
+    pub fn with_exif(mut self, exif: HashMap<String, String>) -> Self {
+        self.exif = Some(exif);
+        self
+    }
+
     pub fn placeholder(path: String, modified: u64) -> Self {
         let is_raw = crate::decode::formats::is_raw_file(&path);
         let is_video = is_video_file(&path);

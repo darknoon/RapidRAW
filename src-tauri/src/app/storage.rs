@@ -279,6 +279,7 @@ pub struct StorageUsage {
     metadata: u64,
     immich: u64,
     immich_projects: u64,
+    apple_photos: u64,
     models: u64,
     logs: u64,
     video_proxies: u64,
@@ -331,6 +332,7 @@ pub async fn get_storage_usage(app_handle: AppHandle) -> Result<StorageUsage, St
             metadata: dir_size(&dirs.cache.join("exif")),
             immich: dir_size(&dirs.cache.join("immich")),
             immich_projects,
+            apple_photos: dir_size(&dirs.cache.join("apple-photos")),
             models: dir_size(&dirs.data.join("models")),
             logs: dir_size(&dirs.logs),
             video_proxies,
@@ -355,6 +357,18 @@ pub async fn clear_metadata_cache() -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(crate::metadata::exif_cache::clear_disk_cache)
         .await
         .map_err(|e| e.to_string())?
+}
+
+#[tauri::command]
+pub async fn clear_apple_photos_cache(app_handle: AppHandle) -> Result<(), String> {
+    tauri::async_runtime::spawn_blocking(move || {
+        crate::library::sources::clear_cache(
+            &app_handle,
+            crate::library::sources::SourceId::ApplePhotos,
+        )
+    })
+    .await
+    .map_err(|e| e.to_string())?
 }
 
 #[tauri::command]

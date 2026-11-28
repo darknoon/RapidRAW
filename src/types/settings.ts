@@ -191,6 +191,7 @@ export interface AppSettings {
   videoExport?: VideoExportSettings;
   videoMediaPool?: Partial<MediaPoolView>;
   immich?: ImmichSettings;
+  applePhotos?: ApplePhotosSettings;
 }
 
 export enum LibraryViewMode {
@@ -229,6 +230,12 @@ export interface AdjustmentLayout {
   openSections?: Partial<CollapsibleSectionsState>;
   sectionOrder?: string[];
   toolOrder?: Record<string, string[]>;
+}
+
+export interface ApplePhotosSettings {
+  enabled: boolean;
+  cacheLimitGb: number;
+  preferRaw: boolean;
 }
 
 export interface ImmichSettings {

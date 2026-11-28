@@ -44,6 +44,7 @@ export enum Invokes {
   ClearAiMapsCache = 'clear_ai_maps_cache',
   ClearAiModels = 'clear_ai_models',
   ClearImmichCache = 'clear_immich_cache',
+  ClearApplePhotosCache = 'clear_apple_photos_cache',
   ClearMetadataCache = 'clear_metadata_cache',
   GetAiJobsStatus = 'get_ai_jobs_status',
   GetFolderTree = 'get_folder_tree',
