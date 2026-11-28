@@ -51,6 +51,7 @@ import { VideoExportTarget, isVideoExportBusy, useVideoExportStore } from '../..
 import ImmichExportOptions, { useImmichExportAvailable, useImmichExportChoice } from '../../immich/ImmichExportOptions';
 import { prepareImmichExport } from '../../../utils/immichApi';
 import { isReadOnlyPath } from '../../../sources/registry';
+import { useApplePhotosStore } from '../../../store/useApplePhotosStore';
 import { formatBytes } from '../../../utils/formatBytes';
 import { watermarkExportSettings } from '../../../utils/watermark';
 
@@ -323,7 +324,9 @@ export default function ExportPanel({
 
   const numImages = pathsToExport.length;
 
-  const isReadOnlySource = useMemo(() => pathsToExport.some(isReadOnlyPath), [pathsToExport]);
+  const applePhotosCacheRoot = useApplePhotosStore((s) => s.status?.cacheRoot);
+  // applePhotosCacheRoot is a dep because isReadOnlyPath reads the cache root from the store
+  const isReadOnlySource = useMemo(() => pathsToExport.some(isReadOnlyPath), [pathsToExport, applePhotosCacheRoot]);
 
   const destination =
     (destinationType === 'immich' && !canExportToImmich) || (destinationType === 'originalFolder' && isReadOnlySource)

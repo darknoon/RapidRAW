@@ -18,7 +18,7 @@ import { useSettingsStore } from '../store/useSettingsStore';
 import { ImageFlag } from '../types/library';
 import { Invokes } from '../types/invokes';
 import { Status } from '../types/export';
-import { sourceForAlbumId } from '../sources/registry';
+import { isReadOnlyPath, sourceForAlbumId } from '../sources/registry';
 
 export const transferFiles = (kind: JobKind.Copy | JobKind.Move, sourcePaths: string[], destinationFolder: string) =>
   useProcessStore
@@ -51,7 +51,15 @@ export function useFileOperations(
     async (pathsToDeleteInput: Array<string>, options = { includeAssociated: false }) => {
       if (!pathsToDeleteInput || pathsToDeleteInput.length === 0) return;
 
-      const pathsToDelete = pathsToDeleteInput;
+      // Deleting read-only source originals (e.g. Apple Photos) is refused; only
+      // virtual copies derived from them may be deleted.
+      let pathsToDelete = pathsToDeleteInput;
+      const readOnlyDropped = pathsToDelete.filter((p) => !p.includes('?vc=') && isReadOnlyPath(p));
+      if (readOnlyDropped.length > 0) {
+        toast.error(t('applePhotos.toasts.readOnly'));
+        pathsToDelete = pathsToDelete.filter((p) => p.includes('?vc=') || !isReadOnlyPath(p));
+        if (pathsToDelete.length === 0) return;
+      }
 
       const { libraryActivePath, setLibrary } = useLibraryStore.getState();
       const selectedImage = photoEditorImage();
@@ -133,9 +141,16 @@ export function useFileOperations(
     const { multiSelectedPaths, imageList } = useLibraryStore.getState();
     const { setUI } = useUIStore.getState();
 
-    const pathsToDelete = multiSelectedPaths;
+    let pathsToDelete = multiSelectedPaths;
     if (pathsToDelete.length === 0) {
       return;
+    }
+
+    const dropped = pathsToDelete.filter((p) => !p.includes('?vc=') && isReadOnlyPath(p));
+    if (dropped.length > 0) {
+      toast.error(t('applePhotos.toasts.readOnly'));
+      pathsToDelete = pathsToDelete.filter((p) => p.includes('?vc=') || !isReadOnlyPath(p));
+      if (pathsToDelete.length === 0) return;
     }
 
     const isSingle = pathsToDelete.length === 1;
@@ -177,7 +192,11 @@ export function useFileOperations(
     const { imageList } = useLibraryStore.getState();
     const rejectedPathsAll = imageList.filter((image) => image.flag === ImageFlag.Reject).map((image) => image.path);
 
-    const rejectedPaths = rejectedPathsAll;
+    const readOnlyDropped = rejectedPathsAll.filter((p) => !p.includes('?vc=') && isReadOnlyPath(p));
+    if (readOnlyDropped.length > 0) {
+      toast.error(t('applePhotos.toasts.readOnly'));
+    }
+    const rejectedPaths = rejectedPathsAll.filter((p) => p.includes('?vc=') || !isReadOnlyPath(p));
 
     if (rejectedPaths.length === 0) {
       toast.info(t('library.reject.noneToDelete'));
@@ -328,6 +347,10 @@ export function useFileOperations(
   const handleRenameFiles = useCallback(
     (paths: Array<string>) => {
       if (paths && paths.length > 0) {
+        if (paths.some((p) => isReadOnlyPath(p))) {
+          toast.error(t('applePhotos.toasts.readOnly'));
+          return;
+        }
         useUIStore.getState().setUI({ renameTargetPaths: paths, isRenameFileModalOpen: true });
       }
     },

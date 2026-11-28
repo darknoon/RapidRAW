@@ -63,6 +63,7 @@ import { useCloudUsage } from '../../hooks/useCloudUsage';
 import { open } from '@tauri-apps/plugin-shell';
 import { open as openDialog } from '@tauri-apps/plugin-dialog';
 import ImmichSettings from '../immich/ImmichSettings';
+import ApplePhotosSettings from '../applePhotos/ApplePhotosSettings';
 import DataManagementSettings from './settings/DataManagementSettings';
 import DefaultAdjustmentsSettings from './settings/DefaultAdjustmentsSettings';
 import EditInAppsSettings from './settings/EditInAppsSettings';
@@ -1569,6 +1570,13 @@ export default function SettingsPanel({
                   </SettingsSection>
 
                   <ImmichSettings />
+
+                  <ApplePhotosSettings
+                    onRequestConfirm={(request) =>
+                      setConfirmModalState({ ...request, confirmVariant: 'destructive', isOpen: true })
+                    }
+                    onLibraryRefresh={onLibraryRefresh}
+                  />
 
                   <SettingsSection title={t('settings.tagging.title')}>
                     <div className="space-y-8">

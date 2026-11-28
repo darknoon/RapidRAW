@@ -252,6 +252,47 @@
       "motionBlurFootageTooltip": "Rozmyj ruch wewnątrz nagrania, nie tylko animację klipu"
     }
   },
+  "applePhotos": {
+    "access": {
+      "denied": "Dostęp do Apple Photos został odmówiony.",
+      "notDeterminedHint": "RapidRAW potrzebuje dostępu do biblioteki Apple Photos, aby pokazać ostatnie zdjęcia, miesiące i albumy. Nic nie jest przesyłane.",
+      "openSettings": "Otwórz ustawienia prywatności",
+      "request": "Zezwól na dostęp",
+      "restricted": "Dostęp do Apple Photos jest ograniczony na tym urządzeniu."
+    },
+    "section": {
+      "albums": "Albumy",
+      "empty": "Brak ostatnich zdjęć.",
+      "error": "Nie udało się wczytać Apple Photos.",
+      "favorites": "Ulubione",
+      "limited": "Ograniczony dostęp — wyświetlane są tylko wybrane zdjęcia.",
+      "loading": "Ładowanie…",
+      "raw": "RAW",
+      "recents": "Ostatnie",
+      "refresh": "Odśwież",
+      "sharedAlbums": "Udostępnione",
+      "timeline": "Oś czasu",
+      "title": "Apple Photos"
+    },
+    "settings": {
+      "cache": "Pamięć podręczna",
+      "cacheDesc": "Pobrane oryginały, zachowywane do limitu poniżej. Po osiągnięciu limitu najwolniej używane są usuwane.",
+      "clear": "Wyczyść pamięć podręczną",
+      "description": "Przeglądaj bibliotekę Apple Photos w trybie tylko do odczytu. Oryginały są kopiowane do pamięci podręcznej; edycje są zachowywane obok kopii, a biblioteka zdjęć nigdy nie jest zmieniana.",
+      "enable": "Włącz Apple Photos",
+      "enableDesc": "Pokaż sekcję Apple Photos na pasku bocznym.",
+      "permission": "Uprawnienia",
+      "preferRaw": "Preferuj RAW",
+      "preferRawDesc": "Wyświetlaj oryginały RAW zamiast ich odpowiedników JPEG, gdy są dostępne.",
+      "statusAuthorized": "Zezwolone",
+      "statusLimited": "Ograniczony dostęp",
+      "title": "Apple Photos"
+    },
+    "toasts": {
+      "downloadFailed": "Nie udało się pobrać zdjęcia: {{error}}",
+      "readOnly": "Oryginały z Apple Photos są tylko do odczytu."
+    }
+  },
   "contextMenus": {
     "album": {
       "emptyGroup": "(Pusta grupa)"
@@ -1584,7 +1625,8 @@
       "tooltipFocalLength": "Ogniskowa",
       "tooltipIso": "ISO",
       "tooltipShutterSpeed": "Czas otwarcia migawki",
-      "tooltipVirtualCopy": "Kopia wirtualna"
+      "tooltipVirtualCopy": "Kopia wirtualna",
+      "applePhotosPlaceholder": "Przechowywane w Apple Photos — niepobrane"
     },
     "jobs": {
       "active": "W toku",
@@ -2144,7 +2186,8 @@
         "videoProxiesMessage": "Czy na pewno chcesz wyczyścić pliki proxy wideo?\n\nZostaną utworzone ponownie, gdy proxy będą używane.",
         "videoReversedMessage": "Czy na pewno chcesz wyczyścić odwrócone klipy?\n\nOdwrócone klipy zostaną przygotowane ponownie przy następnym użyciu.",
         "videoAnalysisMessage": "Czy na pewno chcesz wyczyścić analizę wideo?\n\nStabilizację, maski AI śledzące każdą klatkę, bity i paski klatek trzeba będzie przeanalizować ponownie.",
-        "videoTimelapsesMessage": "Czy na pewno chcesz wyczyścić filmy poklatkowe?\n\nFilmy poklatkowe zostaną ponownie wyrenderowane ze zdjęć przy następnym użyciu."
+        "videoTimelapsesMessage": "Czy na pewno chcesz wyczyścić filmy poklatkowe?\n\nFilmy poklatkowe zostaną ponownie wyrenderowane ze zdjęć przy następnym użyciu.",
+        "applePhotosMessage": "Czy na pewno chcesz wyczyścić pobrany cache Apple Photos?\n\nPobrane oryginały trzeba będzie pobrać ponownie."
       },
       "noFolders": "Nie wybrano żadnych folderów",
       "refresh": "Odśwież",
@@ -2201,7 +2244,9 @@
         "videoTimelapsesDesc": "Sekwencje zdjęć wywołane do filmów poklatkowych. Renderowane ponownie w razie potrzeby.",
         "video": "Pamięć podręczna wideo",
         "videoDesc": "Wszystko, co projekty wideo przechowują w pamięci podręcznej. Limit obejmuje całość.",
-        "immichProjects": "Z tego {{size}} jest zachowywane dla projektów wideo."
+        "immichProjects": "Z tego {{size}} jest zachowywane dla projektów wideo.",
+        "applePhotos": "Apple Photos",
+        "applePhotosDesc": "Pobrane oryginały z biblioteki Apple Photos. Po osiągnięciu limitu najwolniej używane są usuwane."
       },
       "storageTitle": "Pamięć",
       "title": "Zarządzanie danymi",

@@ -15,6 +15,7 @@ import { listen } from '@tauri-apps/api/event';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { useCloudStore } from './store/useCloudStore';
 import { ToastContainer, toast, Slide } from 'react-toastify';
+import { useTranslation } from 'react-i18next';
 import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors, MeasuringStrategy } from '@dnd-kit/core';
 import clsx from 'clsx';
 
@@ -108,7 +109,8 @@ import { Panel, PanelRegion } from './types/ui';
 import ImageProcessingManager from './components/managers/ImageProcessingManager';
 import ImageLoaderManager from './components/managers/ImageLoaderManager';
 import { guardWindowClose, watchWindowClose } from './utils/windowClose';
-import { isSourceAlbumId, isReadOnlyPath } from './sources/registry';
+import { isSourceAlbumId, isReadOnlyPath, sourceForAlbumId } from './sources/registry';
+import { useApplePhotosEvents } from './hooks/useApplePhotosEvents';
 import { useImmichEvents } from './hooks/useImmichEvents';
 
 const DND_MEASURING = { droppable: { strategy: MeasuringStrategy.Always } };
@@ -248,6 +250,7 @@ function App() {
       handleSettingsChange: state.handleSettingsChange,
     })),
   );
+  const { t } = useTranslation();
 
   const {
     activeView,
@@ -559,6 +562,7 @@ function App() {
   });
 
   useImmichEvents(handleLibraryRefresh);
+  useApplePhotosEvents(handleLibraryRefresh);
 
   useTauriListeners({
     refreshAllFolderTrees,
@@ -861,6 +865,7 @@ function App() {
               onOpenFolder={handleOpenFolder}
               onNavBack={handleNavBack}
               onNavForward={handleNavForward}
+              onRefreshLibrary={handleLibraryRefresh}
               style={FOLDER_TREE_STYLE}
               isInstantTransition={isInstantTransition}
             />
@@ -1087,6 +1092,12 @@ function App() {
     if (!isPoolTile && active.data.current?.type === 'library-image' && over?.data.current?.type === 'album') {
       const targetAlbumId = over.data.current.id;
       const sourcePaths = activeImageDragItem?.paths || [active.data.current.path];
+      const targetSource = sourceForAlbumId(targetAlbumId);
+
+      if (targetSource?.capabilities.readOnly) {
+        toast.error(t('applePhotos.toasts.readOnly'));
+        return;
+      }
 
       invoke(Invokes.AddToAlbum, { albumId: targetAlbumId, paths: sourcePaths })
         .then(() => invoke(Invokes.GetAlbums))

@@ -252,6 +252,47 @@
       "motionBlurFootageTooltip": "Sulieti judesį pačiame vaizde, ne tik klipo animaciją"
     }
   },
+  "applePhotos": {
+    "access": {
+      "denied": "Apple Photos prieiga atmesta.",
+      "notDeterminedHint": "RapidRAW reikia prieigos prie jūsų Apple Photos bibliotekos, kad rodytų neseniai nuotraukas, mėnesius ir albumus. Nėra nieko siunčiama.",
+      "openSettings": "Atidaryti privatumo nustatymus",
+      "request": "Leisti prieigą",
+      "restricted": "Apple Photos prieiga šioje įrenginyje apribota."
+    },
+    "section": {
+      "albums": "Albumai",
+      "empty": "Nėra nesených nuotraukų.",
+      "error": "Nepavyko įkelti Apple Photos.",
+      "favorites": "Mėgstamiausi",
+      "limited": "Ribotos prieigos — rodomos tik pasirinktos nuotraukos.",
+      "loading": "Įkeliama…",
+      "raw": "RAW",
+      "recents": "Neseniai",
+      "refresh": "Atnaujinti",
+      "sharedAlbums": "Bendrinami",
+      "timeline": "Laiko juosta",
+      "title": "Apple Photos"
+    },
+    "settings": {
+      "cache": "Talpykla",
+      "cacheDesc": "Atsisiųsti originalai, laikomi iki apatinio limito. Pasiekus limitą, ištrinami mažiausiai neseniai naudotieji.",
+      "clear": "Išvalyti talpyklą",
+      "description": "Naršykite Apple Photos biblioteką tik skaitymo režimu. Originalai kopijuojami į talpyklą; jūsų redagavimai išlieka šalia kopijos, o Paveikslėlių biblioteka niekada nesikeičia.",
+      "enable": "Įgalinti Apple Photos",
+      "enableDesc": "Rodyti Apple Photos skyrių šoniniame skydelyje.",
+      "permission": "Leidimas",
+      "preferRaw": "Prioritizuoti RAW",
+      "preferRawDesc": "Rodyti RAW originalus vietoj jų JPEG analogų, kai jie yra prieinami.",
+      "statusAuthorized": "Leista",
+      "statusLimited": "Ribota prieiga",
+      "title": "Apple Photos"
+    },
+    "toasts": {
+      "downloadFailed": "Nepavyko atsisiųsti nuotraukos: {{error}}",
+      "readOnly": "Apple Photos originalai tik skaityti."
+    }
+  },
   "contextMenus": {
     "album": {
       "emptyGroup": "(Tuščia grupė)"
@@ -1584,7 +1625,8 @@
       "tooltipFocalLength": "Židinio nuotolis",
       "tooltipIso": "ISO",
       "tooltipShutterSpeed": "Išlaikymas",
-      "tooltipVirtualCopy": "Virtuali kopija"
+      "tooltipVirtualCopy": "Virtuali kopija",
+      "applePhotosPlaceholder": "Saugoma Apple Photos — neatsisiųsta"
     },
     "jobs": {
       "active": "Vykdoma",
@@ -2144,7 +2186,8 @@
         "videoProxiesMessage": "Ar tikrai norite išvalyti vaizdo tarpines kopijas?\n\nJos bus sukurtos iš naujo, kai bus naudojamos.",
         "videoReversedMessage": "Ar tikrai norite išvalyti atbulinius klipus?\n\nAtbuliniai klipai bus paruošti iš naujo kitą kartą juos naudojant.",
         "videoAnalysisMessage": "Ar tikrai norite išvalyti vaizdo analizę?\n\nStabilizavimą, kiekvieną kadrą sekančias DI kaukes, ritmo dūžius ir kadrų juostas reikės analizuoti iš naujo.",
-        "videoTimelapsesMessage": "Ar tikrai norite išvalyti intervalinius įrašus?\n\nIntervaliniai įrašai bus iš naujo atvaizduoti iš nuotraukų kitą kartą juos naudojant."
+        "videoTimelapsesMessage": "Ar tikrai norite išvalyti intervalinius įrašus?\n\nIntervaliniai įrašai bus iš naujo atvaizduoti iš nuotraukų kitą kartą juos naudojant.",
+        "applePhotosMessage": "Ar tikrai norite išvalyti atsisiųstą Apple Photos talpyklą?\n\nAtsisiųsti originalai turės būti atsisiųsti iš naujo."
       },
       "noFolders": "Nepasirinkta jokių aplankų",
       "refresh": "Atnaujinti",
@@ -2201,7 +2244,9 @@
         "videoTimelapsesDesc": "Intervaliniams įrašams apdorotos nuotraukų sekos. Prireikus atvaizduojamos iš naujo.",
         "video": "Vaizdo podėlis",
         "videoDesc": "Viskas, ką vaizdo projektai laiko podėlyje. Riba taikoma viskam kartu.",
-        "immichProjects": "Iš to {{size}} saugoma vaizdo projektams."
+        "immichProjects": "Iš to {{size}} saugoma vaizdo projektams.",
+        "applePhotos": "Apple Photos",
+        "applePhotosDesc": "Atsisiųsti originalai iš jūsų Apple Photos bibliotekos. Pasiekus limitą, ištrinami mažiausiai neseniai naudotieji."
       },
       "storageTitle": "Saugykla",
       "title": "Duomenų valdymas",

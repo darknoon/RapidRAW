@@ -252,6 +252,47 @@
       "motionBlurFootageTooltip": "Rozmazat pohyb v záběru, nejen animaci klipu"
     }
   },
+  "applePhotos": {
+    "access": {
+      "denied": "Přístup k Apple Photos byl odepřen.",
+      "notDeterminedHint": "RapidRAW potřebuje přístup k vaší knihovně Apple Photos, aby zobrazoval vaše nedávné fotky, měsíce a alba. Nic se nenahrává.",
+      "openSettings": "Otevřít nastavení soukromí",
+      "request": "Povolit přístup",
+      "restricted": "Přístup k Apple Photos je na tomto zařízení omezený."
+    },
+    "section": {
+      "albums": "Alba",
+      "empty": "Žádné nedávné fotky.",
+      "error": "Nelze načíst Apple Photos.",
+      "favorites": "Oblíbené",
+      "limited": "Omezený přístup — zobrazují se jen fotky, které jste vybrali.",
+      "loading": "Načítání…",
+      "raw": "RAW",
+      "recents": "Nedávné",
+      "refresh": "Obnovit",
+      "sharedAlbums": "Sdílené",
+      "timeline": "Časová osa",
+      "title": "Apple Photos"
+    },
+    "settings": {
+      "cache": "Mezipaměť",
+      "cacheDesc": "Stažené originály, zachované do limitu níže. Při dosažení limitu se odstraní ty nejméně nedávné.",
+      "clear": "Vymazat mezipaměť",
+      "description": "Procházejte knihovnu Apple Photos pouze ke čtení. Originály se kopírují do mezipaměti; úpravy zůstávají vedle kopie a knihovna Fotek se nikdy nemění.",
+      "enable": "Povolit Apple Photos",
+      "enableDesc": "Zobrazit sekci Apple Photos v postranním panelu.",
+      "permission": "Povolení",
+      "preferRaw": "Upřednostnit RAW",
+      "preferRawDesc": "Zobrazovat RAW originály místo jejich JPEG protějšků, když jsou k dispozici.",
+      "statusAuthorized": "Povoleno",
+      "statusLimited": "Omezený přístup",
+      "title": "Apple Photos"
+    },
+    "toasts": {
+      "downloadFailed": "Nelze stáhnout fotografii: {{error}}",
+      "readOnly": "Originály Apple Photos jsou pouze ke čtení."
+    }
+  },
   "contextMenus": {
     "album": {
       "emptyGroup": "(Prázdná skupina)"
@@ -1584,7 +1625,8 @@
       "tooltipFocalLength": "Ohnisková vzdálenost",
       "tooltipIso": "ISO",
       "tooltipShutterSpeed": "Rychlost závěrky",
-      "tooltipVirtualCopy": "Virtuální kopie"
+      "tooltipVirtualCopy": "Virtuální kopie",
+      "applePhotosPlaceholder": "Uloženo v Apple Photos — nestaženo"
     },
     "jobs": {
       "active": "Probíhá",
@@ -2144,7 +2186,8 @@
         "videoProxiesMessage": "Opravdu chcete vymazat video proxy?\n\nZnovu se vytvoří, až budou proxy použity.",
         "videoReversedMessage": "Opravdu chcete vymazat obrácené klipy?\n\nObrácené klipy se znovu připraví při příštím použití.",
         "videoAnalysisMessage": "Opravdu chcete vymazat analýzu videa?\n\nStabilizaci, AI masky sledující každý snímek, beaty a filmové pásy bude nutné znovu analyzovat.",
-        "videoTimelapsesMessage": "Opravdu chcete vymazat časosběry?\n\nČasosběry se při příštím použití znovu vykreslí ze svých fotografií."
+        "videoTimelapsesMessage": "Opravdu chcete vymazat časosběry?\n\nČasosběry se při příštím použití znovu vykreslí ze svých fotografií.",
+        "applePhotosMessage": "Opravdu chceš vymazat staženou mezipaměť Apple Photos?\n\nStažené originály bude nutné stáhnout znovu."
       },
       "noFolders": "Nejsou vybrány žádné složky",
       "refresh": "Aktualizovat",
@@ -2201,7 +2244,9 @@
         "videoTimelapsesDesc": "Sekvence fotografií vyvolané pro časosběry. Podle potřeby se vykreslí znovu.",
         "video": "Mezipaměť videa",
         "videoDesc": "Vše, co si video projekty ukládají do mezipaměti. Limit platí pro všechno dohromady.",
-        "immichProjects": "Z toho se {{size}} uchovává pro video projekty."
+        "immichProjects": "Z toho se {{size}} uchovává pro video projekty.",
+        "applePhotos": "Apple Photos",
+        "applePhotosDesc": "Stažené originály z vaší knihovny Apple Photos. Při dosažení limitu se odstraní nejméně nedávno používané."
       },
       "storageTitle": "Úložiště",
       "title": "Správa dat",
