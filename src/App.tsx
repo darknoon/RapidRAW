@@ -107,8 +107,8 @@ import { Panel, PanelRegion } from './types/ui';
 
 import ImageProcessingManager from './components/managers/ImageProcessingManager';
 import ImageLoaderManager from './components/managers/ImageLoaderManager';
-import { isImmichAlbumId } from './utils/immichApi';
 import { guardWindowClose, watchWindowClose } from './utils/windowClose';
+import { isSourceAlbumId, isReadOnlyPath } from './sources/registry';
 import { useImmichEvents } from './hooks/useImmichEvents';
 
 const DND_MEASURING = { droppable: { strategy: MeasuringStrategy.Always } };
@@ -502,7 +502,7 @@ function App() {
           };
           const album = findObj(albumTree);
           if (album) await handleSelectAlbum(album.id, album.name, album.images, true);
-          else if (isImmichAlbumId(activeAlbumId))
+          else if (isSourceAlbumId(activeAlbumId))
             await handleSelectAlbum(activeAlbumId, currentFolderPath.slice('Album: '.length), [], true);
         }
       } else {
@@ -1066,8 +1066,9 @@ function App() {
     if (!isPoolTile && active.data.current?.type === 'library-image' && over?.data.current?.type === 'folder') {
       const targetFolder = over.data.current.path;
       const sourcePaths = activeImageDragItem?.paths || [active.data.current.path];
+      const jobKind = sourcePaths.some(isReadOnlyPath) ? JobKind.Copy : JobKind.Move;
 
-      transferFiles(JobKind.Move, sourcePaths, targetFolder)
+      transferFiles(jobKind, sourcePaths, targetFolder)
         .then(() => {
           refreshAllFolderTrees();
           handleLibraryRefresh();

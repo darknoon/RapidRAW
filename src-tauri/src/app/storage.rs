@@ -360,7 +360,7 @@ pub async fn clear_metadata_cache() -> Result<(), String> {
 #[tauri::command]
 pub async fn clear_immich_cache(app_handle: AppHandle) -> Result<(), String> {
     tauri::async_runtime::spawn_blocking(move || {
-        crate::integrations::immich::clear_cache(&app_handle)
+        crate::library::sources::clear_cache(&app_handle, crate::library::sources::SourceId::Immich)
     })
     .await
     .map_err(|e| e.to_string())?

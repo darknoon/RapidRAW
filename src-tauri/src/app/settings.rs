@@ -1324,7 +1324,7 @@ pub fn save_settings(mut settings: AppSettings, app_handle: AppHandle) -> Result
     crate::library::file_ops::write_file_atomic(&path, json_string.as_bytes())
         .map_err(|e| e.to_string())?;
     *settings_cache() = None;
-    crate::integrations::immich::apply_settings(&settings.immich);
+    crate::library::sources::apply_settings(&settings);
     crate::render::gpu::display::invalidate_displays();
 
     let state = app_handle.state::<AppState>();

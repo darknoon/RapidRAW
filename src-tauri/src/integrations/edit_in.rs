@@ -291,6 +291,7 @@ pub async fn edit_in_app(
     state: State<'_, AppState>,
     app_handle: AppHandle,
 ) -> Result<Option<String>, String> {
+    crate::library::sources::deny_read_only(std::slice::from_ref(&path), "open in another app")?;
     let cancelled = Arc::new(AtomicBool::new(false));
     {
         let mut active = ACTIVE_SESSION.lock().unwrap_or_else(|e| e.into_inner());

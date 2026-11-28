@@ -228,6 +228,10 @@ pub async fn save_collage(base64_data: String, first_path_str: String) -> Result
         .decode(encoded_data)
         .map_err(|e| format!("Failed to decode base64: {}", e))?;
 
+    crate::library::sources::deny_read_only(
+        std::slice::from_ref(&first_path_str),
+        "save next to the original",
+    )?;
     let (first_path, _) = parse_virtual_path(&first_path_str);
     let output_path = write_output(
         &first_path.to_string_lossy(),

@@ -261,7 +261,7 @@ pub fn run() {
             adjustments::develop_defaults::refresh(&app_handle);
 
             if !is_headless {
-                crate::integrations::immich::start(&app_handle);
+                crate::library::sources::start_all(&app_handle);
             }
 
             if let Ok(cache_dir) = app_handle.path().app_cache_dir() {

@@ -794,7 +794,7 @@ pub fn generate_single_thumbnail_and_cache(
     }
 
     if let Some(remote) =
-        crate::integrations::immich::placeholder_thumbnail(app_handle, path_str, thumb_cache_dir)
+        crate::library::sources::placeholder_thumbnail(app_handle, path_str, thumb_cache_dir)
     {
         return remote.map(|(small, medium)| (small, medium, rating, is_edited));
     }

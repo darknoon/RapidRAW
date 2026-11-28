@@ -28,7 +28,7 @@ import { useProcessStore } from '../../../store/useProcessStore';
 import { useSettingsStore } from '../../../store/useSettingsStore';
 import { useLibraryStore } from '../../../store/useLibraryStore';
 import { libraryName } from '../../../store/videoIntegration';
-import { isImmichAlbumId } from '../../../utils/immichApi';
+import { sourceForAlbumId } from '../../../sources/registry';
 import { IconAperture, IconFocalLength, IconIso, IconShutter } from '../editor/ExifIcons';
 import { useCtrlClickMenuGuard } from '../../../hooks/useCtrlClickMenuGuard';
 
@@ -81,9 +81,9 @@ const ThumbnailComponent = ({
   const ctrlClickMenuGuard = useCtrlClickMenuGuard(handleClick);
   const isAiPending = useProcessStore((s) => !!s.aiPendingPaths[path]);
   const isAiPaused = useProcessStore((s) => s.aiJobs.paused);
-  const cloudTooltip = useLibraryStore((s) =>
-    isImmichAlbumId(s.activeAlbumId) ? 'library.items.immichPlaceholder' : 'library.items.cloudPlaceholder',
-  );
+  const activeAlbumId = useLibraryStore((s) => s.activeAlbumId);
+  const placeholder = sourceForAlbumId(activeAlbumId)?.placeholder ?? null;
+  const cloudTooltip = placeholder?.tooltip(t) ?? t('library.items.cloudPlaceholder');
   const exifOverlay = useSettingsStore((s) => s.appSettings?.exifOverlay || ExifOverlay.Off);
   const displayEditIcon = useSettingsStore((s) => s.appSettings?.displayEditIcon ?? true);
   const showEditIcon = isEdited && displayEditIcon;
@@ -284,7 +284,7 @@ const ThumbnailComponent = ({
           (isCloudPlaceholder ? (
             <div
               className="absolute inset-0 w-full h-full flex items-center justify-center bg-surface"
-              data-tooltip={t(cloudTooltip)}
+              data-tooltip={cloudTooltip}
             >
               <CloudOff className="text-text-secondary" />
             </div>
@@ -308,13 +308,13 @@ const ThumbnailComponent = ({
           </div>
         )}
 
-        {isCloudPlaceholder && layers.length > 0 && (
+        {isCloudPlaceholder && (placeholder?.badge ?? true) && layers.length > 0 && (
           <div
             className={clsx(
               'absolute top-1.5 z-10 rounded-full h-5 w-5 flex items-center justify-center bg-black/40 shadow-md pointer-events-none',
               isVideo || isVideoProject ? 'left-7.5' : 'left-1.5',
             )}
-            data-tooltip={t(cloudTooltip)}
+            data-tooltip={cloudTooltip}
           >
             <CloudOff size={12} className="text-white" />
           </div>
@@ -612,9 +612,9 @@ const ListItemComponent = ({
     }
   };
   const ctrlClickMenuGuard = useCtrlClickMenuGuard(handleClick);
-  const cloudTooltip = useLibraryStore((s) =>
-    isImmichAlbumId(s.activeAlbumId) ? 'library.items.immichPlaceholder' : 'library.items.cloudPlaceholder',
-  );
+  const activeAlbumId = useLibraryStore((s) => s.activeAlbumId);
+  const placeholder = sourceForAlbumId(activeAlbumId)?.placeholder ?? null;
+  const cloudTooltip = placeholder?.tooltip(t) ?? t('library.items.cloudPlaceholder');
   const exifOverlay = useSettingsStore((s) => s.appSettings?.exifOverlay || ExifOverlay.Off);
 
   const [showPlaceholder, setShowPlaceholder] = useState(false);
@@ -820,7 +820,7 @@ const ListItemComponent = ({
             (isCloudPlaceholder ? (
               <div
                 className="absolute inset-0 w-full h-full flex items-center justify-center"
-                data-tooltip={t(cloudTooltip)}
+                data-tooltip={cloudTooltip}
               >
                 <CloudOff size={14} className="text-text-secondary" />
               </div>
@@ -830,10 +830,10 @@ const ListItemComponent = ({
               </div>
             ))}
 
-          {isCloudPlaceholder && layers.length > 0 && (
+          {isCloudPlaceholder && (placeholder?.badge ?? true) && layers.length > 0 && (
             <div
               className="absolute top-0.5 left-0.5 z-10 rounded-full h-3.5 w-3.5 flex items-center justify-center bg-black/40 pointer-events-none"
-              data-tooltip={t(cloudTooltip)}
+              data-tooltip={cloudTooltip}
             >
               <CloudOff size={9} className="text-white" />
             </div>

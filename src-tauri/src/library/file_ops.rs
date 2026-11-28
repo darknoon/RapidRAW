@@ -60,7 +60,7 @@ pub fn is_cloud_placeholder(path: &Path) -> bool {
     use std::os::unix::ffi::OsStrExt;
     const SF_DATALESS: u32 = 0x4000_0000;
 
-    if crate::integrations::immich::is_placeholder(path) {
+    if crate::library::sources::is_placeholder(path) {
         return true;
     }
 
@@ -75,7 +75,7 @@ pub fn is_cloud_placeholder(path: &Path) -> bool {
 
 #[cfg(not(target_os = "macos"))]
 pub fn is_cloud_placeholder(path: &Path) -> bool {
-    crate::integrations::immich::is_placeholder(path)
+    crate::library::sources::is_placeholder(path)
 }
 
 pub fn read_file_mapped(path: &Path) -> Result<Mmap, ReadFileError> {
@@ -258,6 +258,7 @@ pub fn duplicate_file(
     target_album_id: Option<String>,
     app_handle: AppHandle,
 ) -> Result<String, String> {
+    crate::library::sources::deny_read_only(std::slice::from_ref(&path), "make a duplicate")?;
     let (source_path, source_sidecar_path) = parse_virtual_path(&path);
     if !source_path.is_file() {
         return Err("Source path is not a file.".to_string());
@@ -385,7 +386,7 @@ pub async fn copy_files(
         .collect();
 
     for source_image_path in &unique_source_images {
-        crate::integrations::immich::ensure_local(&app_handle, source_image_path).await?;
+        crate::library::sources::ensure_local(&app_handle, source_image_path).await?;
     }
 
     let mut operations_to_perform = Vec::new();
@@ -477,7 +478,7 @@ pub async fn move_files(
         .collect();
 
     for source_image_path in &unique_source_images {
-        crate::integrations::immich::ensure_local(&app_handle, source_image_path).await?;
+        crate::library::sources::ensure_local(&app_handle, source_image_path).await?;
     }
 
     let mut operations_to_perform = Vec::new();
@@ -493,7 +494,7 @@ pub async fn move_files(
         }
 
         let all_files_to_move = find_all_associated_files(source_image_path)?;
-        let is_remote = crate::integrations::immich::is_remote(source_image_path);
+        let is_remote = crate::library::sources::is_managed(source_image_path);
 
         for file_to_move in &all_files_to_move {
             if let Some(file_name) = file_to_move.file_name() {
@@ -613,7 +614,7 @@ pub fn show_in_finder(path: String) -> Result<(), String> {
 
 #[tauri::command]
 pub fn delete_files_from_disk(paths: Vec<String>, app_handle: AppHandle) -> Result<(), String> {
-    let paths = crate::integrations::immich::trash_remote(&app_handle, paths, false)?;
+    let paths = crate::library::sources::trash(&app_handle, paths, false)?;
     let mut files_to_trash = HashSet::new();
     let mut deletions = HashSet::new();
 
@@ -708,7 +709,7 @@ pub fn delete_files_with_associated(
     paths: Vec<String>,
     app_handle: AppHandle,
 ) -> Result<(), String> {
-    let paths = crate::integrations::immich::trash_remote(&app_handle, paths, true)?;
+    let paths = crate::library::sources::trash(&app_handle, paths, true)?;
     if paths.is_empty() {
         return Ok(());
     }
@@ -1040,6 +1041,7 @@ pub fn rename_files(
     name_template: String,
     app_handle: AppHandle,
 ) -> Result<Vec<String>, String> {
+    crate::library::sources::deny_read_only(&paths, "rename")?;
     if paths.is_empty() {
         return Ok(Vec::new());
     }

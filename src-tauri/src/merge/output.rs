@@ -160,6 +160,10 @@ pub fn write_output(
     extension: &str,
     bytes: &[u8],
 ) -> Result<PathBuf, String> {
+    crate::library::sources::deny_read_only(
+        &[name_source.to_string()],
+        "save next to the original",
+    )?;
     let (first_path, _) = parse_virtual_path(name_source);
     let parent_dir = first_path
         .parent()

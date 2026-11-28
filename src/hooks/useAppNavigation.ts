@@ -22,7 +22,7 @@ import { debouncedSave, debouncedSetHistory } from './useEditorActions';
 import { notifyEmbeddedPreview } from './useImageLoader';
 import { clearLibrarySelection } from './useLibraryActions';
 import { computeSortedLibrary } from './useSortedLibrary';
-import { getImmichAlbumImages, isImmichAlbumId } from '../utils/immichApi';
+import { isSourceAlbumId, loadSourceAlbumImages } from '../sources/registry';
 
 export interface AppNavigationProps {
   clearThumbnailQueue: () => void;
@@ -506,8 +506,8 @@ export function useAppNavigation({ clearThumbnailQueue, refs }: AppNavigationPro
       });
 
       try {
-        const files: ImageFile[] = isImmichAlbumId(albumId)
-          ? await getImmichAlbumImages(albumId)
+        const files: ImageFile[] = isSourceAlbumId(albumId)
+          ? await loadSourceAlbumImages(albumId)
           : await invoke(Invokes.GetAlbumImages, { paths: imagePaths });
         if (!isCurrentAlbum()) return true;
 
@@ -705,7 +705,7 @@ export function useAppNavigation({ clearThumbnailQueue, refs }: AppNavigationPro
             if (album) {
               await handleSelectAlbum(album.id, album.name, album.images);
             } else if (
-              !isImmichAlbumId(activeAlbumId) ||
+              !isSourceAlbumId(activeAlbumId) ||
               !(await handleSelectAlbum(activeAlbumId, pathToSelect.slice('Album: '.length), []))
             ) {
               await handleSelectSubfolder(rootFolders[0], false, undefined, false);
