@@ -50,6 +50,7 @@ import { isVideoPath, photoEditorImage, useVideoKind } from '../../../store/vide
 import { VideoExportTarget, isVideoExportBusy, useVideoExportStore } from '../../../store/videoExport';
 import ImmichExportOptions, { useImmichExportAvailable, useImmichExportChoice } from '../../immich/ImmichExportOptions';
 import { prepareImmichExport } from '../../../utils/immichApi';
+import { isReadOnlyPath } from '../../../sources/registry';
 import { formatBytes } from '../../../utils/formatBytes';
 import { watermarkExportSettings } from '../../../utils/watermark';
 
@@ -283,7 +284,6 @@ export default function ExportPanel({
         : null;
   const isAndroid = osPlatform === 'android';
   const canExportToImmich = useImmichExportAvailable() && !isAndroid;
-  const destination = destinationType === 'immich' && !canExportToImmich ? 'customFolder' : destinationType;
   const immichExport = useImmichExportChoice();
   const activePanels = useUIStore((state) => state.activePanels);
   const isPanelReallyActive = Object.values(activePanels).includes(Panel.Export);
@@ -322,6 +322,13 @@ export default function ExportPanel({
   );
 
   const numImages = pathsToExport.length;
+
+  const isReadOnlySource = useMemo(() => pathsToExport.some(isReadOnlyPath), [pathsToExport]);
+
+  const destination =
+    (destinationType === 'immich' && !canExportToImmich) || (destinationType === 'originalFolder' && isReadOnlySource)
+      ? 'customFolder'
+      : destinationType;
 
   const debouncedEstimateSize = useMemo(
     () =>
@@ -456,7 +463,7 @@ export default function ExportPanel({
             <Dropdown
               options={[
                 { label: t('export.destination.customFolder'), value: 'customFolder' },
-                ...(source !== 'project'
+                ...(source !== 'project' && !isReadOnlySource
                   ? [{ label: t('export.destination.originalFolder'), value: 'originalFolder' }]
                   : []),
                 ...(canExportToImmich ? [{ label: t('immich.export.destination'), value: 'immich' }] : []),

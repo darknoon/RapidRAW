@@ -649,7 +649,7 @@ pub fn set_flag_for_paths(
 #[tauri::command]
 pub async fn load_metadata(path: String, app_handle: AppHandle) -> Result<ImageMetadata, String> {
     let (source_path, _) = parse_virtual_path(&path);
-    crate::integrations::immich::fetch_edits(&app_handle, &source_path).await;
+    crate::library::sources::fetch_edits(&app_handle, &source_path).await;
 
     tauri::async_runtime::spawn_blocking(move || {
         let settings = load_settings(app_handle).unwrap_or_default();

@@ -1674,7 +1674,7 @@ pub async fn load_image(
             .clear();
     }
 
-    crate::integrations::immich::ensure_local(&app_handle, &source_path).await?;
+    crate::library::sources::ensure_local(&app_handle, &source_path).await?;
 
     let metadata: ImageMetadata = crate::metadata::sidecar::load_sidecar(&sidecar_path);
 

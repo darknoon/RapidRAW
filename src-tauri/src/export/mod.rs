@@ -293,6 +293,9 @@ pub(crate) async fn export_images_impl(
     app_handle: tauri::AppHandle,
     completion_tx: Option<tokio::sync::oneshot::Sender<Result<usize, usize>>>,
 ) -> Result<(), String> {
+    if export_settings.destination_type.as_deref() == Some("originalFolder") {
+        crate::library::sources::deny_read_only(&paths, "export into the original folder")?;
+    }
     let cancellation_token = register_export_task(&state.export_task_token)?;
     clear_watermark_cache();
     let task_guard = ExportTaskGuard::with_app_handle(
@@ -416,7 +419,7 @@ pub(crate) async fn export_images_impl(
                 let state = app_handle_clone.state::<AppState>();
                 let (source_path, sidecar_path) = parse_virtual_path(&image_path_str);
                 let source_path_str = source_path.to_string_lossy().to_string();
-                tauri::async_runtime::block_on(crate::integrations::immich::ensure_local(
+                tauri::async_runtime::block_on(crate::library::sources::ensure_local(
                     &app_handle_clone,
                     &source_path,
                 ))?;
@@ -842,7 +845,7 @@ pub(crate) async fn export_images_impl(
                         )?;
                     }
 
-                    crate::integrations::immich::on_exported(
+                    crate::library::sources::on_exported(
                         &app_handle_clone,
                         &source_path_str,
                         &output_path,

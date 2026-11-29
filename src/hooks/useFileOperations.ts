@@ -18,6 +18,7 @@ import { useSettingsStore } from '../store/useSettingsStore';
 import { ImageFlag } from '../types/library';
 import { Invokes } from '../types/invokes';
 import { Status } from '../types/export';
+import { sourceForAlbumId } from '../sources/registry';
 
 export const transferFiles = (kind: JobKind.Copy | JobKind.Move, sourcePaths: string[], destinationFolder: string) =>
   useProcessStore
@@ -47,8 +48,10 @@ export function useFileOperations(
   };
 
   const executeDelete = useCallback(
-    async (pathsToDelete: Array<string>, options = { includeAssociated: false }) => {
-      if (!pathsToDelete || pathsToDelete.length === 0) return;
+    async (pathsToDeleteInput: Array<string>, options = { includeAssociated: false }) => {
+      if (!pathsToDeleteInput || pathsToDeleteInput.length === 0) return;
+
+      const pathsToDelete = pathsToDeleteInput;
 
       const { libraryActivePath, setLibrary } = useLibraryStore.getState();
       const selectedImage = photoEditorImage();
@@ -123,7 +126,7 @@ export function useFileOperations(
         toast.error(`Failed to delete files: ${err}`);
       }
     },
-    [refreshImageList, handleBackToLibrary, sortedImageList, handleImageSelect],
+    [refreshImageList, handleBackToLibrary, sortedImageList, handleImageSelect, t],
   );
 
   const handleDeleteSelected = useCallback(() => {
@@ -168,11 +171,13 @@ export function useFileOperations(
         title: modalTitle,
       },
     });
-  }, [executeDelete]);
+  }, [executeDelete, t]);
 
   const handleDeleteRejected = useCallback(() => {
     const { imageList } = useLibraryStore.getState();
-    const rejectedPaths = imageList.filter((image) => image.flag === ImageFlag.Reject).map((image) => image.path);
+    const rejectedPathsAll = imageList.filter((image) => image.flag === ImageFlag.Reject).map((image) => image.path);
+
+    const rejectedPaths = rejectedPathsAll;
 
     if (rejectedPaths.length === 0) {
       toast.info(t('library.reject.noneToDelete'));
@@ -320,11 +325,14 @@ export function useFileOperations(
     [refreshImageList, handleImageSelect, handleBackToLibrary],
   );
 
-  const handleRenameFiles = useCallback((paths: Array<string>) => {
-    if (paths && paths.length > 0) {
-      useUIStore.getState().setUI({ renameTargetPaths: paths, isRenameFileModalOpen: true });
-    }
-  }, []);
+  const handleRenameFiles = useCallback(
+    (paths: Array<string>) => {
+      if (paths && paths.length > 0) {
+        useUIStore.getState().setUI({ renameTargetPaths: paths, isRenameFileModalOpen: true });
+      }
+    },
+    [t],
+  );
 
   const startImportFiles = useCallback(async (sourcePaths: string[], destinationFolder: string, settings: any) => {
     if (sourcePaths.length === 0 || !destinationFolder) return;
@@ -440,9 +448,11 @@ export function useFileOperations(
   const handlePasteFiles = useCallback(
     async (mode = 'copy') => {
       const { copiedFilePaths, setProcess } = useProcessStore.getState();
-      const { currentFolderPath, setLibrary } = useLibraryStore.getState();
+      const { currentFolderPath, activeAlbumId, setLibrary } = useLibraryStore.getState();
 
       if (copiedFilePaths.length === 0 || !currentFolderPath) return;
+      const source = sourceForAlbumId(activeAlbumId);
+      if (source?.capabilities.readOnly) return;
 
       try {
         if (mode === 'copy') {

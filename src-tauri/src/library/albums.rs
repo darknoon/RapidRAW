@@ -97,8 +97,7 @@ pub fn add_to_album(
     paths: Vec<String>,
     app_handle: AppHandle,
 ) -> Result<(), String> {
-    if let Some(result) = crate::integrations::immich::add_to_album(&app_handle, &album_id, &paths)
-    {
+    if let Some(result) = crate::library::sources::add_to_album(&app_handle, &album_id, &paths) {
         return result;
     }
     let _albums = lock_albums();

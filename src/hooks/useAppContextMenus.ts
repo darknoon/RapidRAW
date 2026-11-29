@@ -110,8 +110,8 @@ import {
 import { useLibraryActions } from './useLibraryActions';
 import { transferFiles } from './useFileOperations';
 import { globalImageCache } from '../utils/ImageLRUCache';
-import { immichAlbumOf, isImmichAlbumId, isImmichPath, removeFromImmichAlbum } from '../utils/immichApi';
-import { useImmichStore } from '../store/useImmichStore';
+import { isImmichPath } from '../utils/immichApi';
+import { isReadOnlyPath, sourceForAlbumId } from '../sources/registry';
 import type { ParseKeys, TFunction } from 'i18next';
 
 const FILE_LABELS = {
@@ -169,7 +169,6 @@ const fileLabel = (t: TFunction, label: keyof typeof FILE_LABELS, paths: Array<s
         : file;
   return t(key, { count: paths.length });
 };
-
 export interface UseAppContextMenusProps {
   handleImageSelect: (path: string) => void;
   handleBackToLibrary: () => void;
@@ -698,6 +697,8 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
         ]);
         return;
       }
+      const source = sourceForAlbumId(activeAlbumId);
+      const readOnly = source?.capabilities.readOnly || finalSelection.some(isReadOnlyPath);
 
       const commonTags = getCommonTags(finalSelection);
 
@@ -819,17 +820,17 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
 
       const handleRemoveFromAlbum = async () => {
         if (!activeAlbumId) return;
-        const immichAlbum = immichAlbumOf(activeAlbumId);
-        if (immichAlbum) {
+        const source = sourceForAlbumId(activeAlbumId);
+        if (source?.removeFromAlbum && source.canRemoveFromAlbum(activeAlbumId)) {
           try {
-            await removeFromImmichAlbum(immichAlbum, finalSelection);
+            await source.removeFromAlbum(activeAlbumId, finalSelection);
             const removed = new Set(finalSelection.filter((p) => !p.includes('?vc=')));
             if (useLibraryStore.getState().activeAlbumId === activeAlbumId) {
               setLibrary((state) => ({
                 imageList: state.imageList.filter((i) => !removed.has(i.path.split('?vc=')[0])),
               }));
             }
-            useImmichStore.getState().loadAlbums();
+            source.onAlbumsChanged?.();
           } catch (e) {
             toast.error(String(e));
           }
@@ -1055,6 +1056,7 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
           photoOnly: true,
           label: t('contextMenus.merge.title'),
           icon: LayersArrowDown,
+          disabled: readOnly,
           submenu: [
             {
               disabled: selectionCount < 2 || selectionCount > 30,
@@ -1094,7 +1096,7 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
                 const imagesForCollage = imageList.filter((img) => finalSelection.includes(img.path));
                 setUI({ collageModalState: { isOpen: true, sourceImages: imagesForCollage } });
               },
-              disabled: selectionCount === 0 || selectionCount > 9,
+              disabled: selectionCount === 0 || selectionCount > 9 || readOnly,
             },
           ],
         },
@@ -1138,7 +1140,7 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
             {
               label: t('contextMenus.thumbnail.physicalCopy'),
               icon: Copy,
-              disabled: !isSingleSelection,
+              disabled: !isSingleSelection || readOnly,
               onClick: async () => {
                 try {
                   await invoke(Invokes.DuplicateFile, {
@@ -1158,7 +1160,12 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
             },
           ],
         },
-        { icon: FileEdit, label: renameLabel, onClick: () => props.handleRenameFiles(finalSelection) },
+        {
+          icon: FileEdit,
+          label: renameLabel,
+          disabled: readOnly,
+          onClick: () => props.handleRenameFiles(finalSelection),
+        },
         { type: OPTION_SEPARATOR },
         buildRatingMenu(finalSelection, keysActOnSelection),
         buildFlagMenu(finalSelection, keysActOnSelection),
@@ -1179,7 +1186,7 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
           ],
         },
         { type: OPTION_SEPARATOR },
-        ...(isImmichAlbumId(activeAlbumId)
+        ...(source
           ? []
           : [
               {
@@ -1191,7 +1198,7 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
                     : [{ label: t('contextMenus.thumbnail.noAlbums'), disabled: true }],
               },
             ]),
-        ...(activeAlbumId && (!isImmichAlbumId(activeAlbumId) || immichAlbumOf(activeAlbumId))
+        ...(activeAlbumId && (!source || source.canRemoveFromAlbum(activeAlbumId))
           ? [
               {
                 label: fileLabel(t, 'removeFromAlbum', finalSelection),
@@ -1203,7 +1210,7 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
           : []),
         { type: OPTION_SEPARATOR },
         {
-          disabled: !isSingleSelection,
+          disabled: !isSingleSelection || readOnly,
           icon: Folder,
           label: t('contextMenus.thumbnail.showExplorer'),
           onClick: () => {
@@ -1241,6 +1248,7 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
           label: deleteLabel,
           icon: Trash2,
           isDestructive: true,
+          disabled: readOnly,
           submenu: deleteSubmenu,
         },
       ];
@@ -1356,7 +1364,7 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
             },
             {
               label: movePastedLabel,
-              disabled: copiedFilePaths.some(isImmichPath),
+              disabled: copiedFilePaths.some((p) => isImmichPath(p) || isReadOnlyPath(p)),
               onClick: async () => {
                 try {
                   await transferFiles(JobKind.Move, copiedFilePaths, targetPath);
@@ -1734,12 +1742,15 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
       const addCopiedToAlbumLabel = fileLabel(t, 'addCopiedToAlbum', copiedFilePaths);
 
       const isAlbumView = !!activeAlbumId;
+      const source = sourceForAlbumId(activeAlbumId);
+      // Only the target album decides: adding Photos images to a RapidRAW album never writes to Photos.
+      const readOnly = !!source?.capabilities.readOnly;
 
       const pasteOption = isAlbumView
         ? {
             label: addCopiedToAlbumLabel,
             icon: ClipboardPaste,
-            disabled: copiedFilePaths.length === 0,
+            disabled: copiedFilePaths.length === 0 || readOnly,
             onClick: async () => {
               try {
                 await invoke(Invokes.AddToAlbum, { albumId: activeAlbumId, paths: copiedFilePaths });
@@ -1770,7 +1781,7 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
               },
               {
                 label: movePastedLabel,
-                disabled: copiedFilePaths.some(isImmichPath),
+                disabled: copiedFilePaths.some((p) => isImmichPath(p) || isReadOnlyPath(p)),
                 onClick: async () => {
                   try {
                     await transferFiles(JobKind.Move, copiedFilePaths, currentFolderPath as string);
@@ -1808,7 +1819,13 @@ export function useAppContextMenus(latestProps: UseAppContextMenusProps) {
           icon: Trash2,
           label: t('contextMenus.library.deleteRejected'),
           isDestructive: true,
-          disabled: !imageList.some((image) => image.flag === ImageFlag.Reject),
+          // Read-only originals are dropped (with a toast) by handleDeleteRejected; only disable when nothing is left.
+          disabled:
+            readOnly ||
+            !imageList.some(
+              (image) =>
+                image.flag === ImageFlag.Reject && (image.path.includes('?vc=') || !isReadOnlyPath(image.path)),
+            ),
           onClick: props.handleDeleteRejected,
           shortcut: 'delete_rejected',
         },

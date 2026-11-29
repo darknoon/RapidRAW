@@ -6,5 +6,6 @@ pub mod listing;
 pub mod preset_converter;
 pub mod presets;
 pub mod sidecars;
+pub mod sources;
 pub mod tagging;
 pub mod thumbnails;

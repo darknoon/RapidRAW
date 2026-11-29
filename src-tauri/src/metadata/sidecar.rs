@@ -356,7 +356,7 @@ pub fn update_sidecar(
     {
         metadata.adjustments = Value::Null;
     }
-    if crate::integrations::immich::is_placeholder(source_path)
+    if crate::library::sources::is_placeholder(source_path)
         && let Some(parent) = sidecar_path.parent()
     {
         fs::create_dir_all(parent)?;
