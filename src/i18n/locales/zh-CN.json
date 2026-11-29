@@ -252,6 +252,47 @@
       "motionBlurFootageTooltip": "模糊画面内的运动，而不仅是片段动画"
     }
   },
+  "applePhotos": {
+    "access": {
+      "denied": "Apple Photos 访问被拒绝。",
+      "notDeterminedHint": "RapidRAW 需要访问您的 Apple Photos 库，才能显示最近的照片、月份和相册。一切都不会被上传。",
+      "openSettings": "打开隐私设置",
+      "request": "允许访问",
+      "restricted": "此设备上的 Apple Photos 访问受到限制。"
+    },
+    "section": {
+      "albums": "相册",
+      "empty": "没有最近的照片。",
+      "error": "无法加载 Apple Photos。",
+      "favorites": "收藏",
+      "limited": "受限访问 — 仅显示您选择的照片。",
+      "loading": "加载中…",
+      "raw": "RAW",
+      "recents": "最近",
+      "refresh": "刷新",
+      "sharedAlbums": "共享",
+      "timeline": "时间线",
+      "title": "Apple Photos"
+    },
+    "settings": {
+      "cache": "缓存",
+      "cacheDesc": "已下载的原片，保留至下方限制。达到上限时，最近使用较少的原片会被删除。",
+      "clear": "清除缓存",
+      "description": "以只读方式浏览您的 Apple Photos 库。原片会被复制到缓存中；您的编辑会保留在副本旁边，您的照片库绝不会被更改。",
+      "enable": "启用 Apple Photos",
+      "enableDesc": "在侧边栏中显示 Apple Photos 部分。",
+      "permission": "权限",
+      "preferRaw": "优先 RAW",
+      "preferRawDesc": "当可用时，显示 RAW 原片而非其 JPEG 对应版本。",
+      "statusAuthorized": "已授权",
+      "statusLimited": "受限访问",
+      "title": "Apple Photos"
+    },
+    "toasts": {
+      "downloadFailed": "无法下载照片：{{error}}",
+      "readOnly": "Apple Photos 原片为只读。"
+    }
+  },
   "contextMenus": {
     "album": {
       "emptyGroup": "（空组）"
@@ -1478,7 +1519,8 @@
       "tooltipFocalLength": "焦距",
       "tooltipIso": "ISO",
       "tooltipShutterSpeed": "快门速度",
-      "tooltipVirtualCopy": "虚拟副本"
+      "tooltipVirtualCopy": "虚拟副本",
+      "applePhotosPlaceholder": "存储在 Apple Photos 中 — 未下载"
     },
     "jobs": {
       "active": "进行中",
@@ -2008,7 +2050,8 @@
         "videoProxiesMessage": "确定要清除视频代理吗？\n\n使用代理时会重新创建。",
         "videoReversedMessage": "确定要清除倒放片段吗？\n\n倒放片段会在下次使用时重新准备。",
         "videoAnalysisMessage": "确定要清除视频分析吗？\n\n稳定、逐帧跟随的 AI 蒙版、节拍和胶片条都需要重新分析。",
-        "videoTimelapsesMessage": "确定要清除延时摄影吗？\n\n延时摄影会在下次使用时根据其照片重新渲染。"
+        "videoTimelapsesMessage": "确定要清除延时摄影吗？\n\n延时摄影会在下次使用时根据其照片重新渲染。",
+        "applePhotosMessage": "确定要清除已下载的 Apple Photos 缓存吗？\n\n已下载的原片将需要重新下载。"
       },
       "noFolders": "未选择文件夹",
       "refresh": "刷新",
@@ -2059,7 +2102,9 @@
         "videoTimelapsesDesc": "为延时摄影冲洗的照片序列。需要时会重新渲染。",
         "video": "视频缓存",
         "videoDesc": "视频项目缓存的全部内容。限制适用于全部内容。",
-        "immichProjects": "其中 {{size}} 为视频项目保留。"
+        "immichProjects": "其中 {{size}} 为视频项目保留。",
+        "applePhotos": "Apple Photos",
+        "applePhotosDesc": "来自 Apple Photos 库的已下载原片。达到上限时，最近使用较少的原片会被删除。"
       },
       "storageTitle": "存储",
       "title": "数据管理",

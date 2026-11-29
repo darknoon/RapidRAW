@@ -252,6 +252,47 @@
       "motionBlurFootageTooltip": "Blur movement inside the footage, not only the clip animation"
     }
   },
+  "applePhotos": {
+    "access": {
+      "denied": "Access to Apple Photos is denied.",
+      "notDeterminedHint": "RapidRAW needs access to your Apple Photos library to show your recent photos, months and albums. Nothing is uploaded.",
+      "openSettings": "Open Privacy Settings",
+      "request": "Allow access",
+      "restricted": "Apple Photos access is restricted on this device."
+    },
+    "section": {
+      "albums": "Albums",
+      "empty": "No recent photos.",
+      "error": "Could not load Apple Photos.",
+      "favorites": "Favorites",
+      "limited": "Limited access — only the photos you chose are shown.",
+      "loading": "Loading…",
+      "raw": "RAW",
+      "recents": "Recents",
+      "refresh": "Refresh",
+      "sharedAlbums": "Shared",
+      "timeline": "Timeline",
+      "title": "Apple Photos"
+    },
+    "settings": {
+      "cache": "Cache",
+      "cacheDesc": "Downloaded originals, kept up to the limit below. Least recently used ones are removed once the limit is reached.",
+      "clear": "Clear cache",
+      "description": "Browse your Apple Photos library read-only. Originals are copied into a cache; your edits are kept next to the copy and your Photos library is never changed.",
+      "enable": "Enable Apple Photos",
+      "enableDesc": "Show the Apple Photos section in the sidebar.",
+      "permission": "Permission",
+      "preferRaw": "Prefer RAW",
+      "preferRawDesc": "Show RAW originals instead of their JPEG counterparts when available.",
+      "statusAuthorized": "Authorized",
+      "statusLimited": "Limited access",
+      "title": "Apple Photos"
+    },
+    "toasts": {
+      "downloadFailed": "Could not download the photo: {{error}}",
+      "readOnly": "Apple Photos originals are read-only."
+    }
+  },
   "contextMenus": {
     "album": {
       "emptyGroup": "(Empty Group)"
@@ -1478,7 +1519,8 @@
       "tooltipFocalLength": "Focal Length",
       "tooltipIso": "ISO",
       "tooltipShutterSpeed": "Shutter Speed",
-      "tooltipVirtualCopy": "Virtual Copy"
+      "tooltipVirtualCopy": "Virtual Copy",
+      "applePhotosPlaceholder": "Stored in Apple Photos — not downloaded"
     },
     "jobs": {
       "active": "Running",
@@ -2008,7 +2050,8 @@
         "videoProxiesMessage": "Are you sure you want to clear the video proxies?\n\nThey are created again when proxies are used.",
         "videoReversedMessage": "Are you sure you want to clear the reversed clips?\n\nReversed clips are prepared again the next time they are used.",
         "videoAnalysisMessage": "Are you sure you want to clear the video analysis?\n\nStabilization, AI masks that follow every frame, beats and filmstrips will need to be analyzed again.",
-        "videoTimelapsesMessage": "Are you sure you want to clear the timelapses?\n\nTimelapses are rendered from their photos again the next time they are used."
+        "videoTimelapsesMessage": "Are you sure you want to clear the timelapses?\n\nTimelapses are rendered from their photos again the next time they are used.",
+        "applePhotosMessage": "Are you sure you want to clear the Apple Photos cache?\n\nDownloaded originals will need to be downloaded again."
       },
       "noFolders": "No folders selected",
       "refresh": "Refresh",
@@ -2059,7 +2102,9 @@
         "videoTimelapsesDesc": "Photo sequences developed for timelapses. Rendered again when needed.",
         "video": "Video Cache",
         "videoDesc": "Everything video projects cache. The limit covers all of it.",
-        "immichProjects": "{{size}} of it is kept for video projects."
+        "immichProjects": "{{size}} of it is kept for video projects.",
+        "applePhotos": "Apple Photos",
+        "applePhotosDesc": "Downloaded originals from your Apple Photos library. Least recently used ones are removed once the limit is reached."
       },
       "storageTitle": "Storage",
       "title": "Data Management",

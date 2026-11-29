@@ -252,6 +252,47 @@
       "motionBlurFootageTooltip": "Gör rörelser i själva materialet oskarpa, inte bara klippanimeringen"
     }
   },
+  "applePhotos": {
+    "access": {
+      "denied": "Åtkomst till Apple Photos har nekats.",
+      "notDeterminedHint": "RapidRAW behöver åtkomst till din Apple Photos-bibliotek för att visa dina senaste foton, månader och album. Ingenting laddas upp.",
+      "openSettings": "Öppna integritetsinställningar",
+      "request": "Tillåt åtkomst",
+      "restricted": "Apple Photos-åtkomst är begränsad på den här enheten."
+    },
+    "section": {
+      "albums": "Album",
+      "empty": "Inga senaste foton.",
+      "error": "Kunde inte ladda Apple Photos.",
+      "favorites": "Favoriter",
+      "limited": "Begränsad åtkomst — bara de foton du valt visas.",
+      "loading": "Läser in…",
+      "raw": "RAW",
+      "recents": "Senaste",
+      "refresh": "Uppdatera",
+      "sharedAlbums": "Delade",
+      "timeline": "Tidslinje",
+      "title": "Apple Photos"
+    },
+    "settings": {
+      "cache": "Cache",
+      "cacheDesc": "Hämtade original, behållna upp till gränsen nedan. De minst nyligen använda tas bort när gränsen nås.",
+      "clear": "Rensa cachen",
+      "description": "Bläddra i din Apple Photos-bibliotek i skrivskyddat läge. Originalen kopieras till en cache; dina redigeringar behålls bredvid kopian och din Fotobibliotek ändras aldrig.",
+      "enable": "Aktivera Apple Photos",
+      "enableDesc": "Visa Apple Photos-avsnittet i sidofältet.",
+      "permission": "Behörighet",
+      "preferRaw": "Föredra RAW",
+      "preferRawDesc": "Visa RAW-original istället för deras JPEG-motsvarigheter när tillgängligt.",
+      "statusAuthorized": "Tillåtet",
+      "statusLimited": "Begränsad åtkomst",
+      "title": "Apple Photos"
+    },
+    "toasts": {
+      "downloadFailed": "Kunde inte hämta fotot: {{error}}",
+      "readOnly": "Apple Photos-original är skrivskyddade."
+    }
+  },
   "contextMenus": {
     "album": {
       "emptyGroup": "(Tom grupp)"
@@ -1478,7 +1519,8 @@
       "tooltipFocalLength": "Brännvidd",
       "tooltipIso": "ISO",
       "tooltipShutterSpeed": "Slutartid",
-      "tooltipVirtualCopy": "Virtuell kopia"
+      "tooltipVirtualCopy": "Virtuell kopia",
+      "applePhotosPlaceholder": "Lagrad i Apple Photos — inte hämtad"
     },
     "jobs": {
       "active": "Pågår",
@@ -2008,7 +2050,8 @@
         "videoProxiesMessage": "Vill du verkligen rensa videoproxyfilerna?\n\nDe skapas igen när proxyfiler används.",
         "videoReversedMessage": "Vill du verkligen rensa baklängesklippen?\n\nBaklängesklipp förbereds igen nästa gång de används.",
         "videoAnalysisMessage": "Vill du verkligen rensa videoanalysen?\n\nStabilisering, AI-masker som följer varje bildruta, taktslag och filmremsor måste analyseras igen.",
-        "videoTimelapsesMessage": "Vill du verkligen rensa timelapserna?\n\nTimelapser renderas igen från sina foton nästa gång de används."
+        "videoTimelapsesMessage": "Vill du verkligen rensa timelapserna?\n\nTimelapser renderas igen från sina foton nästa gång de används.",
+        "applePhotosMessage": "Vill du verkligen rensa den hämtade Apple Photos-cachen?\n\nHämtade original måste hämtas igen."
       },
       "noFolders": "Inga mappar valda",
       "refresh": "Uppdatera",
@@ -2059,7 +2102,9 @@
         "videoTimelapsesDesc": "Fotoserier framkallade för timelapser. Renderas igen vid behov.",
         "video": "Videocache",
         "videoDesc": "Allt som videoprojekt cachar. Gränsen gäller för allt tillsammans.",
-        "immichProjects": "Av detta behålls {{size}} för videoprojekt."
+        "immichProjects": "Av detta behålls {{size}} för videoprojekt.",
+        "applePhotos": "Apple Photos",
+        "applePhotosDesc": "Hämtade original från din Apple Photos-bibliotek. De minst nyligen använda tas bort när gränsen nås."
       },
       "storageTitle": "Lagring",
       "title": "Datahantering",

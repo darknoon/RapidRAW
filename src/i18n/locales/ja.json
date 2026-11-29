@@ -252,6 +252,47 @@
       "motionBlurFootageTooltip": "クリップのアニメーションだけでなく、映像内の動きもぼかします"
     }
   },
+  "applePhotos": {
+    "access": {
+      "denied": "Apple Photos へのアクセスが拒否されました。",
+      "notDeterminedHint": "RapidRAW は、最近の写真・月・アルバムを表示するために Apple Photos ライブラリへのアクセスが必要です。何もアップロードされません。",
+      "openSettings": "プライバシー設定を開く",
+      "request": "アクセスを許可",
+      "restricted": "このデバイスでは Apple Photos へのアクセスが制限されています。"
+    },
+    "section": {
+      "albums": "アルバム",
+      "empty": "最近の写真はありません。",
+      "error": "Apple Photos を読み込めませんでした。",
+      "favorites": "お気に入り",
+      "limited": "限定アクセス — 選択した写真のみ表示されます。",
+      "loading": "読み込み中…",
+      "raw": "RAW",
+      "recents": "最近",
+      "refresh": "更新",
+      "sharedAlbums": "共有",
+      "timeline": "タイムライン",
+      "title": "Apple Photos"
+    },
+    "settings": {
+      "cache": "キャッシュ",
+      "cacheDesc": "ダウンロード済みのオリジナル。下の上限まで保持されます。上限に達すると、最近使われたものが最も少ないものから削除されます。",
+      "clear": "キャッシュをクリア",
+      "description": "Apple Photos ライブラリを読み取り専用で閲覧します。オリジナルはキャッシュにコピーされ、編集内容はコピーの隣に保持され、Photos ライブラリは変更されません。",
+      "enable": "Apple Photos を有効にする",
+      "enableDesc": "サイドバーに Apple Photos セクションを表示します。",
+      "permission": "アクセス権",
+      "preferRaw": "RAW を優先",
+      "preferRawDesc": "利用可能な場合は、JPEG の対応品ではなく RAW オリジナルを表示します。",
+      "statusAuthorized": "承認済み",
+      "statusLimited": "限定アクセス",
+      "title": "Apple Photos"
+    },
+    "toasts": {
+      "downloadFailed": "写真をダウンロードできませんでした: {{error}}",
+      "readOnly": "Apple Photos のオリジナルは読み取り専用です。"
+    }
+  },
   "contextMenus": {
     "album": {
       "emptyGroup": "(空のグループ)"
@@ -1478,7 +1519,8 @@
       "tooltipFocalLength": "焦点距離",
       "tooltipIso": "ISO感度",
       "tooltipShutterSpeed": "シャッタースピード",
-      "tooltipVirtualCopy": "仮想コピー"
+      "tooltipVirtualCopy": "仮想コピー",
+      "applePhotosPlaceholder": "Apple Photosに保存されています — 未ダウンロード"
     },
     "jobs": {
       "active": "実行中",
@@ -2008,7 +2050,8 @@
         "videoProxiesMessage": "動画プロキシをクリアしてもよろしいですか？\n\nプロキシを使用するときに再作成されます。",
         "videoReversedMessage": "逆再生クリップをクリアしてもよろしいですか？\n\n逆再生クリップは次に使用するときに再び準備されます。",
         "videoAnalysisMessage": "動画解析をクリアしてもよろしいですか？\n\nスタビライズ、全フレームに追従する AI マスク、ビート、フィルムストリップは再解析が必要になります。",
-        "videoTimelapsesMessage": "タイムラプスをクリアしてもよろしいですか？\n\nタイムラプスは次に使用するときに元の写真から再びレンダリングされます。"
+        "videoTimelapsesMessage": "タイムラプスをクリアしてもよろしいですか？\n\nタイムラプスは次に使用するときに元の写真から再びレンダリングされます。",
+        "applePhotosMessage": "ダウンロード済みの Apple Photos キャッシュをクリアしてもよろしいですか？\n\nダウンロード済みのオリジナルは再度ダウンロードする必要があります。"
       },
       "noFolders": "フォルダが選択されていません",
       "refresh": "更新",
@@ -2059,7 +2102,9 @@
         "videoTimelapsesDesc": "タイムラプス用に現像された写真シーケンス。必要に応じて再びレンダリングされます。",
         "video": "動画キャッシュ",
         "videoDesc": "動画プロジェクトがキャッシュするすべてのデータです。上限はその合計に適用されます。",
-        "immichProjects": "そのうち {{size}} は動画プロジェクト用に保持されます。"
+        "immichProjects": "そのうち {{size}} は動画プロジェクト用に保持されます。",
+        "applePhotos": "Apple Photos",
+        "applePhotosDesc": "Apple Photos ライブラリからダウンロードしたオリジナル。上限に達すると、最近使われたものが最も少ないものから削除されます。"
       },
       "storageTitle": "ストレージ",
       "title": "データ管理",

@@ -252,6 +252,47 @@
       "motionBlurFootageTooltip": "Beweging in het beeldmateriaal vervagen, niet alleen de clipanimatie"
     }
   },
+  "applePhotos": {
+    "access": {
+      "denied": "Toegang tot Apple Photos is geweigerd.",
+      "notDeterminedHint": "RapidRAW heeft toegang nodig tot je Apple Photos-bibliotheek om je recente foto’s, maanden en albums te tonen. Er wordt niets geüpload.",
+      "openSettings": "Privacy-instellingen openen",
+      "request": "Toegang toestaan",
+      "restricted": "Toegang tot Apple Photos is beperkt op dit apparaat."
+    },
+    "section": {
+      "albums": "Albums",
+      "empty": "Geen recente foto’s.",
+      "error": "Apple Photos kon niet worden geladen.",
+      "favorites": "Favorieten",
+      "limited": "Beperkte toegang — alleen de gekozen foto’s worden getoond.",
+      "loading": "Laden…",
+      "raw": "RAW",
+      "recents": "Recente",
+      "refresh": "Vernieuwen",
+      "sharedAlbums": "Gedeeld",
+      "timeline": "Tijdlijn",
+      "title": "Apple Photos"
+    },
+    "settings": {
+      "cache": "Cache",
+      "cacheDesc": "Gedownloade originelen, behouden tot het limiet hieronder. De minst recent gebruikte worden verwijderd zodra het limiet is bereikt.",
+      "clear": "Cache wissen",
+      "description": "Blader door je Apple Photos-bibliotheek in alleen-lezen modus. Originelen worden naar een cache gekopieerd; je bewerkzaamheden blijven naast de kopie behouden en je Foto’s-bibliotheek wordt nooit gewijzigd.",
+      "enable": "Apple Photos inschakelen",
+      "enableDesc": "Toon het Apple Photos-gedeelte in de zijbalk.",
+      "permission": "Machtiging",
+      "preferRaw": "RAW prefereren",
+      "preferRawDesc": "Toon RAW-originelen in plaats van hun JPEG-tegenhangers als dat beschikbaar is.",
+      "statusAuthorized": "Toegestaan",
+      "statusLimited": "Beperkte toegang",
+      "title": "Apple Photos"
+    },
+    "toasts": {
+      "downloadFailed": "Foto kon niet worden gedownload: {{error}}",
+      "readOnly": "Apple Photos-originelen zijn alleen-lezen."
+    }
+  },
   "contextMenus": {
     "album": {
       "emptyGroup": "(Lege groep)"
@@ -1478,7 +1519,8 @@
       "tooltipFocalLength": "Brandpuntsafstand",
       "tooltipIso": "ISO",
       "tooltipShutterSpeed": "Sluitertijd",
-      "tooltipVirtualCopy": "Virtuele kopie"
+      "tooltipVirtualCopy": "Virtuele kopie",
+      "applePhotosPlaceholder": "Opgeslagen in Apple Photos — niet gedownload"
     },
     "jobs": {
       "active": "Bezig",
@@ -2008,7 +2050,8 @@
         "videoProxiesMessage": "Weet je zeker dat je de videoproxy's wilt wissen?\n\nZe worden opnieuw gemaakt wanneer proxy's worden gebruikt.",
         "videoReversedMessage": "Weet je zeker dat je de omgekeerde clips wilt wissen?\n\nOmgekeerde clips worden opnieuw voorbereid wanneer ze weer worden gebruikt.",
         "videoAnalysisMessage": "Weet je zeker dat je de videoanalyse wilt wissen?\n\nStabilisatie, AI-maskers die elk frame volgen, beats en filmstrips moeten opnieuw worden geanalyseerd.",
-        "videoTimelapsesMessage": "Weet je zeker dat je de timelapses wilt wissen?\n\nTimelapses worden opnieuw uit hun foto's gerenderd wanneer ze weer worden gebruikt."
+        "videoTimelapsesMessage": "Weet je zeker dat je de timelapses wilt wissen?\n\nTimelapses worden opnieuw uit hun foto's gerenderd wanneer ze weer worden gebruikt.",
+        "applePhotosMessage": "Weet je zeker dat je de gedownloade cache van Apple Photos wilt wissen?\n\nGeduownloade originelen moeten opnieuw gedownload worden."
       },
       "noFolders": "Geen mappen geselecteerd",
       "refresh": "Vernieuwen",
@@ -2059,7 +2102,9 @@
         "videoTimelapsesDesc": "Fotoreeksen ontwikkeld voor timelapses. Worden opnieuw gerenderd wanneer nodig.",
         "video": "Videocache",
         "videoDesc": "Alles wat videoprojecten in de cache zetten. De limiet geldt voor alles samen.",
-        "immichProjects": "Daarvan blijft {{size}} bewaard voor videoprojecten."
+        "immichProjects": "Daarvan blijft {{size}} bewaard voor videoprojecten.",
+        "applePhotos": "Apple Photos",
+        "applePhotosDesc": "Gedownloade originelen uit je Apple Photos-bibliotheek. De minst recent gebruikte worden verwijderd zodra het limiet is bereikt."
       },
       "storageTitle": "Opslag",
       "title": "Gegevensbeheer",

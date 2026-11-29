@@ -11,8 +11,10 @@ import { Invokes } from '../../../types/invokes';
 import { useUIStore, workspaceSettingsKey } from '../../../store/useUIStore';
 import { formatBytes } from '../../../utils/formatBytes';
 import { DEFAULT_IMMICH_SETTINGS } from '../../../utils/immichApi';
+import { DEFAULT_APPLE_PHOTOS_SETTINGS } from '../../../utils/applePhotosApi';
 import { useImmichStore } from '../../../store/useImmichStore';
 import { VideoCachePart, restoreAfterCacheClear } from '../../../store/videoIntegration';
+import { useApplePhotosStore } from '../../../store/useApplePhotosStore';
 
 interface StorageUsage {
   thumbnails: number;
@@ -22,6 +24,7 @@ interface StorageUsage {
   metadata: number;
   immich: number;
   immichProjects: number;
+  applePhotos: number;
   models: number;
   logs: number;
   videoProxies: number;
@@ -105,6 +108,17 @@ const storageEntries: Array<StorageItem | StorageGroup> = [
       set: (settings, gb) => ({
         ...settings,
         immich: { ...DEFAULT_IMMICH_SETTINGS, ...settings.immich, cacheLimitGb: gb },
+      }),
+    },
+  },
+  {
+    key: 'applePhotos',
+    color: 'bg-[#a9b6c9]',
+    limit: {
+      get: (settings) => settings?.applePhotos?.cacheLimitGb ?? DEFAULT_APPLE_PHOTOS_SETTINGS.cacheLimitGb,
+      set: (settings, gb) => ({
+        ...settings,
+        applePhotos: { ...DEFAULT_APPLE_PHOTOS_SETTINGS, ...settings.applePhotos, cacheLimitGb: gb },
       }),
     },
   },
@@ -385,6 +399,11 @@ export default function DataManagementSettings({
       message: t('settings.data.modals.immichMessage'),
       success: t('settings.data.statuses.cleared'),
     },
+    applePhotos: {
+      invoke: Invokes.ClearApplePhotosCache,
+      message: t('settings.data.modals.applePhotosMessage'),
+      success: t('settings.data.statuses.cleared'),
+    },
     metadata: {
       invoke: Invokes.ClearMetadataCache,
       message: t('settings.data.modals.metadataMessage'),
@@ -486,6 +505,7 @@ export default function DataManagementSettings({
     try {
       await onSettingsChange(limit.set(appSettings, limitGb));
       if (key === 'immich') await useImmichStore.getState().refresh();
+      if (key === 'applePhotos') await useApplePhotosStore.getState().refresh();
     } catch (err) {
       console.error(`Failed to set the ${key} cache limit:`, err);
       showStatus(key, { text: `Error: ${err}`, error: true });
@@ -497,8 +517,11 @@ export default function DataManagementSettings({
   const sizeOf = (key: StorageKey) => (usage ? formatBytes(usage[key], t, 1) : '…');
 
   const immichConfigured = !!appSettings?.immich?.serverUrl?.trim();
+  const applePhotosVisible = !!appSettings?.applePhotos?.enabled || (usage?.applePhotos ?? 0) > 0;
   const visibleEntries = storageEntries.filter(
-    ({ key }) => key !== 'immich' || immichConfigured || (usage?.immich ?? 0) > 0,
+    ({ key }) =>
+      (key !== 'immich' || immichConfigured || (usage?.immich ?? 0) > 0) &&
+      (key !== 'applePhotos' || applePhotosVisible),
   );
 
   const tooltipOf = (key: StorageKey) => {

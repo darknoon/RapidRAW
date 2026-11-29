@@ -252,6 +252,47 @@
       "motionBlurFootageTooltip": "Bewegung im Filmmaterial weichzeichnen, nicht nur die Clip-Animation"
     }
   },
+  "applePhotos": {
+    "access": {
+      "denied": "Zugriff auf Apple Photos ist verweigert.",
+      "notDeterminedHint": "RapidRAW benötigt Zugriff auf deine Apple Photos-Bibliothek, um deine neuesten Fotos, Monate und Alben anzuzeigen. Es wird nichts hochgeladen.",
+      "openSettings": "Datenschutz-Einstellungen öffnen",
+      "request": "Zugriff erlauben",
+      "restricted": "Der Apple Photos-Zugriff ist auf diesem Gerät eingeschränkt."
+    },
+    "section": {
+      "albums": "Alben",
+      "empty": "Keine neuesten Fotos.",
+      "error": "Apple Photos konnte nicht geladen werden.",
+      "favorites": "Favoriten",
+      "limited": "Eingeschränkter Zugriff — nur die von dir gewählten Fotos werden angezeigt.",
+      "loading": "Wird geladen…",
+      "raw": "RAW",
+      "recents": "Neueste",
+      "refresh": "Aktualisieren",
+      "sharedAlbums": "Geteilt",
+      "timeline": "Zeitleiste",
+      "title": "Apple Photos"
+    },
+    "settings": {
+      "cache": "Cache",
+      "cacheDesc": "Heruntergeladene Originale, bis zum untenstehenden Limit behalten. Die am wenigsten zuletzt verwendeten werden entfernt, sobald das Limit erreicht ist.",
+      "clear": "Cache löschen",
+      "description": "Durchsuche deine Apple Photos-Bibliothek schreibgeschützt. Originale werden in einen Cache kopiert; deine Bearbeitungen bleiben neben der Kopie erhalten und deine Fotos-Bibliothek wird nie verändert.",
+      "enable": "Apple Photos aktivieren",
+      "enableDesc": "Abschnitt „Apple Photos“ in der Seitenleiste anzeigen.",
+      "permission": "Berechtigung",
+      "preferRaw": "Vorzugsweise RAW",
+      "preferRawDesc": "Bevorzugt RAW-Originale statt ihrer JPEG-Pendants, wenn verfügbar.",
+      "statusAuthorized": "Erlaubt",
+      "statusLimited": "Eingeschränkter Zugriff",
+      "title": "Apple Photos"
+    },
+    "toasts": {
+      "downloadFailed": "Foto konnte nicht heruntergeladen werden: {{error}}",
+      "readOnly": "Apple Photos-Originale sind schreibgeschützt."
+    }
+  },
   "contextMenus": {
     "album": {
       "emptyGroup": "(Leere Gruppe)"
@@ -1478,7 +1519,8 @@
       "tooltipFocalLength": "Brennweite",
       "tooltipIso": "ISO",
       "tooltipShutterSpeed": "Verschlusszeit",
-      "tooltipVirtualCopy": "Virtuelle Kopie"
+      "tooltipVirtualCopy": "Virtuelle Kopie",
+      "applePhotosPlaceholder": "In Apple Photos gespeichert — nicht heruntergeladen"
     },
     "jobs": {
       "active": "Läuft",
@@ -2008,7 +2050,8 @@
         "videoProxiesMessage": "Möchtest du die Video-Proxys wirklich leeren?\n\nSie werden neu erstellt, sobald Proxys verwendet werden.",
         "videoReversedMessage": "Möchtest du die Rückwärts-Clips wirklich leeren?\n\nRückwärts-Clips werden bei der nächsten Verwendung neu vorbereitet.",
         "videoAnalysisMessage": "Möchtest du die Videoanalyse wirklich leeren?\n\nStabilisierung, KI-Masken, die jedem Frame folgen, Beats und Filmstreifen müssen erneut analysiert werden.",
-        "videoTimelapsesMessage": "Möchtest du die Zeitraffer wirklich leeren?\n\nZeitraffer werden bei der nächsten Verwendung erneut aus ihren Fotos gerendert."
+        "videoTimelapsesMessage": "Möchtest du die Zeitraffer wirklich leeren?\n\nZeitraffer werden bei der nächsten Verwendung erneut aus ihren Fotos gerendert.",
+        "applePhotosMessage": "Möchtest du den heruntergeladenen Apple Photos-Cache wirklich leeren?\n\nHeruntergeladene Originale müssen erneut heruntergeladen werden."
       },
       "noFolders": "Keine Ordner ausgewählt",
       "refresh": "Aktualisieren",
@@ -2059,7 +2102,9 @@
         "videoTimelapsesDesc": "Für Zeitraffer entwickelte Fotoserien. Werden bei Bedarf neu gerendert.",
         "video": "Video-Cache",
         "videoDesc": "Alles, was Videoprojekte zwischenspeichern. Das Limit gilt für alles zusammen.",
-        "immichProjects": "Davon bleiben {{size}} für Videoprojekte erhalten."
+        "immichProjects": "Davon bleiben {{size}} für Videoprojekte erhalten.",
+        "applePhotos": "Apple Photos",
+        "applePhotosDesc": "Heruntergeladene Originale aus deiner Apple Photos-Bibliothek. Am wenigsten zuletzt verwendete werden entfernt, sobald das Limit erreicht ist."
       },
       "storageTitle": "Speicher",
       "title": "Datenverwaltung",

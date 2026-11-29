@@ -60,6 +60,7 @@ import {
   useVideoAvailable,
 } from '../../../store/videoIntegration';
 import ImmichSection from '../../immich/ImmichSection';
+import ApplePhotosSection from '../../applePhotos/ApplePhotosSection';
 
 interface FolderTreeProps {
   isResizing: boolean;
@@ -71,6 +72,7 @@ interface FolderTreeProps {
   onOpenFolder(): void;
   onNavBack(): void;
   onNavForward(): void;
+  onRefreshLibrary?(): void;
   style: any;
   isInstantTransition: boolean;
 }
@@ -796,6 +798,7 @@ function FolderTree({
   onOpenFolder,
   onNavBack,
   onNavForward,
+  onRefreshLibrary,
   style,
   isInstantTransition,
 }: FolderTreeProps) {
@@ -1245,6 +1248,22 @@ function FolderTree({
               searchQuery={searchQuery}
               selectedAlbumId={activeAlbumId}
               showImageCounts={showImageCounts && isHovering}
+            />
+
+            <ApplePhotosSection
+              header={
+                <SectionHeader
+                  title={t('applePhotos.section.title')}
+                  isOpen={openSections.includes('apple-photos')}
+                  onToggle={() => toggleSection('apple-photos')}
+                />
+              }
+              isOpen={openSections.includes('apple-photos')}
+              onSelectAlbum={onSelectAlbum}
+              searchQuery={searchQuery}
+              selectedAlbumId={activeAlbumId}
+              showImageCounts={showImageCounts && isHovering}
+              onRefreshLibrary={onRefreshLibrary}
             />
 
             {filteredTrees && filteredTrees.length > 0 && (

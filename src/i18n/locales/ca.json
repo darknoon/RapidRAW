@@ -252,6 +252,47 @@
       "motionBlurFootageTooltip": "Desenfoca el moviment dins del metratge, no només l'animació del clip"
     }
   },
+  "applePhotos": {
+    "access": {
+      "denied": "L’accés a Apple Photos ha estat denegat.",
+      "notDeterminedHint": "RapidRAW necessita accés a la teva biblioteca d’Apple Photos per mostrar les teves fotos recents, mesos i àlbums. No s’envia res.",
+      "openSettings": "Obrir la configuració de privadesa",
+      "request": "Permetre l’accés",
+      "restricted": "L’accés a Apple Photos està restringit en aquest dispositiu."
+    },
+    "section": {
+      "albums": "Àlbums",
+      "empty": "No hi ha fotos recents.",
+      "error": "No s’ha pogut carregar Apple Photos.",
+      "favorites": "Preferits",
+      "limited": "Accés limitat — només es mostren les fotos que has triat.",
+      "loading": "Carregant…",
+      "raw": "RAW",
+      "recents": "Recents",
+      "refresh": "Actualitzar",
+      "sharedAlbums": "Compartits",
+      "timeline": "Cronologia",
+      "title": "Apple Photos"
+    },
+    "settings": {
+      "cache": "Memòria cau",
+      "cacheDesc": "Originals descarregats, mantinguts fins al límit sota. En arribar al límit s’eliminen els que s’han utilitzat menys recentment.",
+      "clear": "Esborrar la memòria cau",
+      "description": "Explora la biblioteca d’Apple Photos en mode de només lectura. Els originals es copien a una memòria cau; les teves edicions es conserven al costat de la còpia i la biblioteca de Fotos no es modifica mai.",
+      "enable": "Habilitar Apple Photos",
+      "enableDesc": "Mostra la secció d’Apple Photos a la barra lateral.",
+      "permission": "Permís",
+      "preferRaw": "Preferir RAW",
+      "preferRawDesc": "Mostra els originals RAW en lloc dels seus equivalents JPEG quan estiguin disponibles.",
+      "statusAuthorized": "Autoritzat",
+      "statusLimited": "Accés limitat",
+      "title": "Apple Photos"
+    },
+    "toasts": {
+      "downloadFailed": "No s’ha pogut descarregar la foto: {{error}}",
+      "readOnly": "Els originals d’Apple Photos són de només lectura."
+    }
+  },
   "contextMenus": {
     "album": {
       "emptyGroup": "(Grup buit)"
@@ -1531,7 +1572,8 @@
       "tooltipFocalLength": "Distància focal",
       "tooltipIso": "ISO",
       "tooltipShutterSpeed": "Velocitat d'obturació",
-      "tooltipVirtualCopy": "Còpia virtual"
+      "tooltipVirtualCopy": "Còpia virtual",
+      "applePhotosPlaceholder": "Emmagatzemat a Apple Photos — no baixat"
     },
     "jobs": {
       "active": "En curs",
@@ -2076,7 +2118,8 @@
         "videoProxiesMessage": "Segur que vols esborrar els intermediaris de vídeo?\n\nEs tornen a crear quan s'utilitzen intermediaris.",
         "videoReversedMessage": "Segur que vols esborrar els clips invertits?\n\nEls clips invertits es tornen a preparar el proper cop que es facin servir.",
         "videoAnalysisMessage": "Segur que vols esborrar l'anàlisi de vídeo?\n\nCaldrà tornar a analitzar l'estabilització, les màscares d'IA que segueixen cada fotograma, els beats i les tires de miniatures.",
-        "videoTimelapsesMessage": "Segur que vols esborrar els timelapses?\n\nEls timelapses es tornen a renderitzar a partir de les seves fotos el proper cop que es facin servir."
+        "videoTimelapsesMessage": "Segur que vols esborrar els timelapses?\n\nEls timelapses es tornen a renderitzar a partir de les seves fotos el proper cop que es facin servir.",
+        "applePhotosMessage": "Segur que vols buidar la memòria cau d’Apple Photos descarregada?\n\nEls originals descarregats hauran de tornar a baixar-se."
       },
       "noFolders": "No s'ha seleccionat cap carpeta",
       "refresh": "Actualitzar",
@@ -2130,7 +2173,9 @@
         "videoTimelapsesDesc": "Seqüències de fotos revelades per a timelapses. Es tornen a renderitzar quan cal.",
         "video": "Memòria cau de vídeo",
         "videoDesc": "Tot el que desen a la memòria cau els projectes de vídeo. El límit ho cobreix tot.",
-        "immichProjects": "D'aquest espai, {{size}} es conserven per als projectes de vídeo."
+        "immichProjects": "D'aquest espai, {{size}} es conserven per als projectes de vídeo.",
+        "applePhotos": "Apple Photos",
+        "applePhotosDesc": "Originals descarregats de la teva biblioteca d’Apple Photos. En arribar al límit s’eliminen els que s’han utilitzat menys recentment."
       },
       "storageTitle": "Emmagatzematge",
       "title": "Gestió de dades",

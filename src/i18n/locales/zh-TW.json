@@ -252,6 +252,47 @@
       "motionBlurFootageTooltip": "模糊畫面內的運動，而不只是片段動畫"
     }
   },
+  "applePhotos": {
+    "access": {
+      "denied": "Apple Photos 存取遭到拒絕。",
+      "notDeterminedHint": "RapidRAW 需要存取您的 Apple Photos 程式庫，才能顯示最近的照片、月份和相簿。一切都不會上傳。",
+      "openSettings": "開啟隱私權設定",
+      "request": "允許存取",
+      "restricted": "此裝置上的 Apple Photos 存取受到限制。"
+    },
+    "section": {
+      "albums": "相簿",
+      "empty": "沒有最近的照片。",
+      "error": "無法載入 Apple Photos。",
+      "favorites": "收藏",
+      "limited": "受限存取 — 僅顯示您選擇的照片。",
+      "loading": "載入中…",
+      "raw": "RAW",
+      "recents": "最近",
+      "refresh": "重新整理",
+      "sharedAlbums": "共享",
+      "timeline": "時間軸",
+      "title": "Apple Photos"
+    },
+    "settings": {
+      "cache": "快取",
+      "cacheDesc": "已下載的原始檔，保留至下方限制。達到上限時，最近使用較少的原始檔會被刪除。",
+      "clear": "清除快取",
+      "description": "以唯讀方式瀏覽您的 Apple Photos 程式庫。原始檔會被複製到快取中；您的編輯會保留在副本旁邊，您的相簿程式庫絕不會被變更。",
+      "enable": "啟用 Apple Photos",
+      "enableDesc": "在側邊欄中顯示 Apple Photos 區段。",
+      "permission": "權限",
+      "preferRaw": "優先 RAW",
+      "preferRawDesc": "當可用時，顯示 RAW 原始檔而非其 JPEG 對應版本。",
+      "statusAuthorized": "已授權",
+      "statusLimited": "受限存取",
+      "title": "Apple Photos"
+    },
+    "toasts": {
+      "downloadFailed": "無法下載照片：{{error}}",
+      "readOnly": "Apple Photos 原始檔為唯讀。"
+    }
+  },
   "contextMenus": {
     "album": {
       "emptyGroup": "（空組）"
@@ -1478,7 +1519,8 @@
       "tooltipFocalLength": "焦距",
       "tooltipIso": "ISO",
       "tooltipShutterSpeed": "快門速度",
-      "tooltipVirtualCopy": "虛擬副本"
+      "tooltipVirtualCopy": "虛擬副本",
+      "applePhotosPlaceholder": "儲存在 Apple Photos 中 — 未下載"
     },
     "jobs": {
       "active": "進行中",
@@ -2008,7 +2050,8 @@
         "videoProxiesMessage": "確定要清除影片代理嗎？\n\n使用代理時會重新建立。",
         "videoReversedMessage": "確定要清除倒轉片段嗎？\n\n倒轉片段會在下次使用時重新準備。",
         "videoAnalysisMessage": "確定要清除影片分析嗎？\n\n穩定、逐影格跟隨的 AI 遮色片、節拍和膠片條都需要重新分析。",
-        "videoTimelapsesMessage": "確定要清除縮時攝影嗎？\n\n縮時攝影會在下次使用時從其照片重新算繪。"
+        "videoTimelapsesMessage": "確定要清除縮時攝影嗎？\n\n縮時攝影會在下次使用時從其照片重新算繪。",
+        "applePhotosMessage": "確定要清除已下載的 Apple Photos 快取嗎？\n\n已下載的原始檔將需要重新下載。"
       },
       "noFolders": "未選擇資料夾",
       "refresh": "重新整理",
@@ -2059,7 +2102,9 @@
         "videoTimelapsesDesc": "為縮時攝影沖洗的照片序列。需要時會重新算繪。",
         "video": "影片快取",
         "videoDesc": "影片專案快取的全部內容。限制適用於全部內容。",
-        "immichProjects": "其中 {{size}} 為影片專案保留。"
+        "immichProjects": "其中 {{size}} 為影片專案保留。",
+        "applePhotos": "Apple Photos",
+        "applePhotosDesc": "來自 Apple Photos 程式庫的已下載原始檔。達到上限時，最近使用較少的原始檔會被刪除。"
       },
       "storageTitle": "儲存空間",
       "title": "資料管理",

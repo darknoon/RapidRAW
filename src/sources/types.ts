@@ -1,7 +1,7 @@
 import { TFunction } from 'i18next';
 import { ImageFile } from '../types/library';
 
-export type SourceId = 'immich';
+export type SourceId = 'immich' | 'applePhotos';
 
 export interface SourceCapabilities {
   readOnly: boolean;

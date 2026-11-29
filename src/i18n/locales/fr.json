@@ -252,6 +252,47 @@
       "motionBlurFootageTooltip": "Floute le mouvement dans la vidéo, pas seulement l'animation du clip"
     }
   },
+  "applePhotos": {
+    "access": {
+      "denied": "L’accès à Apple Photos est refusé.",
+      "notDeterminedHint": "RapidRAW a besoin d’accès à votre bibliothèque Apple Photos pour afficher vos photos récentes, mois et albums. Rien n’est envoyé.",
+      "openSettings": "Ouvrir les réglages de confidentialité",
+      "request": "Autoriser l’accès",
+      "restricted": "L’accès à Apple Photos est restreint sur cet appareil."
+    },
+    "section": {
+      "albums": "Albums",
+      "empty": "Aucune photo récente.",
+      "error": "Impossible de charger Apple Photos.",
+      "favorites": "Favoris",
+      "limited": "Accès limité — seules les photos choisies sont affichées.",
+      "loading": "Chargement…",
+      "raw": "RAW",
+      "recents": "Récents",
+      "refresh": "Actualiser",
+      "sharedAlbums": "Partagés",
+      "timeline": "Chronologie",
+      "title": "Apple Photos"
+    },
+    "settings": {
+      "cache": "Cache",
+      "cacheDesc": "Originaux téléchargés, conservés jusqu’à la limite ci-dessous. Les moins récemment utilisés sont supprimés une fois la limite atteinte.",
+      "clear": "Effacer le cache",
+      "description": "Parcourez votre bibliothèque Apple Photos en lecture seule. Les originaux sont copiés dans un cache ; vos retouches sont conservées à côté de la copie et votre bibliothèque de photos n’est jamais modifiée.",
+      "enable": "Activer Apple Photos",
+      "enableDesc": "Afficher la section Apple Photos dans la barre latérale.",
+      "permission": "Autorisation",
+      "preferRaw": "Préférer RAW",
+      "preferRawDesc": "Afficher les originaux RAW plutôt que leurs équivalents JPEG lorsqu’ils sont disponibles.",
+      "statusAuthorized": "Autorisé",
+      "statusLimited": "Accès limité",
+      "title": "Apple Photos"
+    },
+    "toasts": {
+      "downloadFailed": "Impossible de télécharger la photo : {{error}}",
+      "readOnly": "Les originaux Apple Photos sont en lecture seule."
+    }
+  },
   "contextMenus": {
     "album": {
       "emptyGroup": "(Groupe vide)"
@@ -1531,7 +1572,8 @@
       "tooltipFocalLength": "Longueur focale",
       "tooltipIso": "ISO",
       "tooltipShutterSpeed": "Vitesse d'obturation",
-      "tooltipVirtualCopy": "Copie virtuelle"
+      "tooltipVirtualCopy": "Copie virtuelle",
+      "applePhotosPlaceholder": "Stocké dans Apple Photos — non téléchargé"
     },
     "jobs": {
       "active": "En cours",
@@ -2076,7 +2118,8 @@
         "videoProxiesMessage": "Voulez-vous vraiment vider les proxys vidéo ?\n\nIls sont recréés lorsque les proxys sont utilisés.",
         "videoReversedMessage": "Voulez-vous vraiment vider les clips inversés ?\n\nLes clips inversés sont à nouveau préparés lors de leur prochaine utilisation.",
         "videoAnalysisMessage": "Voulez-vous vraiment vider l'analyse vidéo ?\n\nLa stabilisation, les masques IA qui suivent chaque image, les beats et les bandes de miniatures devront être analysés à nouveau.",
-        "videoTimelapsesMessage": "Voulez-vous vraiment vider les timelapses ?\n\nLes timelapses sont à nouveau rendus à partir de leurs photos lors de leur prochaine utilisation."
+        "videoTimelapsesMessage": "Voulez-vous vraiment vider les timelapses ?\n\nLes timelapses sont à nouveau rendus à partir de leurs photos lors de leur prochaine utilisation.",
+        "applePhotosMessage": "Voulez-vous vraiment effacer le cache d’Apple Photos téléchargé ?\n\nLes originaux téléchargés devront être téléchargés à nouveau."
       },
       "noFolders": "Aucun dossier sélectionné",
       "refresh": "Actualiser",
@@ -2130,7 +2173,9 @@
         "videoTimelapsesDesc": "Séquences de photos développées pour les timelapses. Rendues à nouveau si nécessaire.",
         "video": "Cache vidéo",
         "videoDesc": "Tout ce que les projets vidéo mettent en cache. La limite couvre l'ensemble.",
-        "immichProjects": "Dont {{size}} conservés pour les projets vidéo."
+        "immichProjects": "Dont {{size}} conservés pour les projets vidéo.",
+        "applePhotos": "Apple Photos",
+        "applePhotosDesc": "Originaux téléchargés depuis votre bibliothèque Apple Photos. Les moins récemment utilisés sont supprimés une fois la limite atteinte."
       },
       "storageTitle": "Stockage",
       "title": "Gestion des données",
