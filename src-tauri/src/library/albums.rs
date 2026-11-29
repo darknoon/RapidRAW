@@ -240,7 +240,25 @@ pub async fn get_album_images(
             .into_par_iter()
             .filter_map(|virtual_path| {
                 let (source_path, sidecar_path) = parse_virtual_path(&virtual_path);
-                let metadata = fs::metadata(&source_path).ok()?;
+                let metadata = fs::metadata(&source_path).ok();
+                let Some(metadata) = metadata else {
+                    // Photos originals aren't on disk until downloaded; still list them.
+                    if crate::library::sources::source_of(&source_path)
+                        == Some(crate::library::sources::SourceId::ApplePhotos)
+                    {
+                        return Some(build_image_file(
+                            &app_handle,
+                            &settings,
+                            &source_path,
+                            virtual_path,
+                            &sidecar_path,
+                            sidecar_path.exists(),
+                            0,
+                            true,
+                        ));
+                    }
+                    return None;
+                };
                 let modified = modified_secs(Ok(metadata), &source_path);
                 let is_cloud_placeholder = is_cloud_placeholder(&source_path);
 

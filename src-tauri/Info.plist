@@ -4,5 +4,7 @@
 <dict>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>RapidRAW connects to servers on your local network, such as a self-hosted Immich instance, to import and export photos.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>RapidRAW shows your Apple Photos library and downloads originals you open for editing. Nothing is uploaded or changed in Photos.</string>
 </dict>
 </plist>

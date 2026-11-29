@@ -1537,6 +1537,14 @@ pub fn decode_pristine(
     cancel_token: Option<(Arc<AtomicUsize>, usize)>,
 ) -> Result<(DynamicImage, HashMap<String, String>), String> {
     if crate::library::file_ops::is_cloud_placeholder(source_path) {
+        if crate::library::sources::source_of(source_path)
+            == Some(crate::library::sources::SourceId::ApplePhotos)
+        {
+            return Err(format!(
+                "'{}' hasn't been downloaded from Apple Photos yet. Open it in the editor first.",
+                path_str
+            ));
+        }
         return Err(format!(
             "'{}' is stored in iCloud and hasn't been downloaded yet. Download it in Finder, then try again.",
             path_str

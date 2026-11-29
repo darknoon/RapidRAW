@@ -766,6 +766,7 @@ pub fn run() {
             app::storage::clear_ai_maps_cache,
             app::storage::clear_metadata_cache,
             app::storage::clear_immich_cache,
+            app::storage::clear_apple_photos_cache,
             app::storage::clear_ai_models,
             library::sidecars::set_color_label_for_paths,
             library::sidecars::set_rating_for_paths,
@@ -866,6 +867,12 @@ pub fn run() {
             video::ai_maps::video_clip_maps,
             video::ai_maps::video_clip_maps_stop,
             video::ai_maps::video_depth_preview,
+            integrations::apple_photos::commands::apple_photos_status,
+            integrations::apple_photos::commands::apple_photos_request_access,
+            integrations::apple_photos::commands::apple_photos_open_privacy_settings,
+            integrations::apple_photos::commands::apple_photos_timeline,
+            integrations::apple_photos::commands::apple_photos_list_collections,
+            integrations::apple_photos::commands::apple_photos_get_images,
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")

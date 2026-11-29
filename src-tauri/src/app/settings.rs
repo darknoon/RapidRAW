@@ -845,6 +845,8 @@ pub struct AppSettings {
     #[serde(default)]
     pub immich: crate::integrations::immich::ImmichSettings,
     #[serde(default)]
+    pub apple_photos: crate::integrations::apple_photos::ApplePhotosSettings,
+    #[serde(default)]
     pub develop_defaults: crate::adjustments::develop_defaults::DevelopDefaultsSettings,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub slider_reset_target: Option<String>,
@@ -1034,6 +1036,7 @@ impl Default for AppSettings {
             video_export: None,
             video_media_pool: None,
             immich: crate::integrations::immich::ImmichSettings::default(),
+            apple_photos: crate::integrations::apple_photos::ApplePhotosSettings::default(),
             develop_defaults: Default::default(),
             slider_reset_target: None,
         }
@@ -1360,5 +1363,51 @@ mod tests {
         saved["enableBaselineExposure"] = serde_json::json!(false);
         let turned_off: AppSettings = serde_json::from_value(saved).unwrap();
         assert!(!turned_off.enable_baseline_exposure);
+    }
+
+    #[test]
+    fn apple_photos_settings_missing_defaults_disabled() {
+        let mut saved = serde_json::to_value(AppSettings::default()).unwrap();
+        let object = saved.as_object_mut().unwrap();
+        object.remove("applePhotos");
+        let missing: AppSettings = serde_json::from_value(saved).unwrap();
+        let defaults = crate::integrations::apple_photos::ApplePhotosSettings::default();
+        assert_eq!(missing.apple_photos, defaults);
+        assert!(!missing.apple_photos.enabled);
+        assert_eq!(missing.apple_photos.cache_limit_gb, 20);
+        assert!(missing.apple_photos.prefer_raw);
+    }
+
+    #[test]
+    fn apple_photos_settings_round_trip() {
+        let mut saved = serde_json::to_value(AppSettings::default()).unwrap();
+        saved["applePhotos"] = serde_json::json!({
+            "enabled": true,
+            "cacheLimitGb": 10,
+            "preferRaw": false,
+        });
+        let parsed: AppSettings = serde_json::from_value(saved.clone()).unwrap();
+        assert!(parsed.apple_photos.enabled);
+        assert_eq!(parsed.apple_photos.cache_limit_gb, 10);
+        assert!(!parsed.apple_photos.prefer_raw);
+
+        let back = serde_json::to_value(&parsed).unwrap();
+        assert_eq!(back["applePhotos"]["enabled"], serde_json::json!(true));
+        assert_eq!(back["applePhotos"]["cacheLimitGb"], serde_json::json!(10));
+        assert_eq!(back["applePhotos"]["preferRaw"], serde_json::json!(false));
+    }
+
+    #[test]
+    fn apple_photos_settings_ignores_unknown_nested_key() {
+        let mut saved = serde_json::to_value(AppSettings::default()).unwrap();
+        saved["applePhotos"] = serde_json::json!({
+            "enabled": true,
+            "cacheLimitGb": 5,
+            "preferRaw": true,
+            "madeUpKey": "ignored",
+        });
+        let parsed: AppSettings = serde_json::from_value(saved).unwrap();
+        assert!(parsed.apple_photos.enabled);
+        assert_eq!(parsed.apple_photos.cache_limit_gb, 5);
     }
 }
